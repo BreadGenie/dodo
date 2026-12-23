@@ -36,6 +36,9 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp -r demo dist models _site/
+          STAMP="${GITHUB_SHA::7}"
+          sed -i "s|./style.css|./style.css?v=${STAMP}|g; s|./app.js|./app.js?v=${STAMP}|g" _site/demo/index.html
+          sed -i "s|../dist/index.js|../dist/index.js?v=${STAMP}|g" _site/demo/app.js
           cat > _site/index.html <<'EOF'
           <!doctype html>
           <html lang="en">

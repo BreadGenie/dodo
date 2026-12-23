@@ -35,7 +35,7 @@ pnpm build
 pnpm demo
 ```
 
-Then open `http://127.0.0.1:4173/demo/` to test live blur, virtual backdrops, and split-screen compare.
+Then open `http://127.0.0.1:4173/demo/` to test live portrait blur and split-screen compare.
 
 ## Quickstart
 

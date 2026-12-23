@@ -7,9 +7,7 @@ const stageEmpty = document.getElementById('stageEmpty')
 const stagePills = document.getElementById('stagePills')
 const splitHandle = document.getElementById('splitHandle')
 const startHeroBtn = document.getElementById('startHeroBtn')
-const cameraBtn = document.getElementById('cameraBtn')
-const cameraIcon = document.getElementById('cameraIcon')
-const cameraLabel = document.getElementById('cameraLabel')
+const stopBtn = document.getElementById('stopBtn')
 const splitBtn = document.getElementById('splitBtn')
 const mirrorBtn = document.getElementById('mirrorBtn')
 const snapshotBtn = document.getElementById('snapshotBtn')
@@ -18,10 +16,6 @@ const tierTabs = document.getElementById('tierTabs')
 const blurRow = document.getElementById('blurRow')
 const blurRadiusInput = document.getElementById('blurRadius')
 const blurValueEl = document.getElementById('blurValue')
-const backdropRow = document.getElementById('backdropRow')
-const backdropSwatches = document.getElementById('backdropSwatches')
-const uploadBgBtn = document.getElementById('uploadBgBtn')
-const bgFileInput = document.getElementById('bgFileInput')
 const readoutLeft = document.getElementById('readoutLeft')
 const readoutRight = document.getElementById('readoutRight')
 const errorEl = document.getElementById('error')
@@ -29,17 +23,13 @@ const themeToggle = document.getElementById('themeToggle')
 
 let activeSession = null
 let activeRawStream = null
-let activeCustomBgUrl = null
 let currentEffect = 'high'
 let currentBlurRadius = 18
-let currentPreset = 'studio'
 let currentTier = 'auto'
 let splitEnabled = false
 let splitPercent = 50
 let mirrored = true
 let starting = false
-
-const presetDataUrls = new Map()
 
 function setError(message) {
   if (!message) {
@@ -74,96 +64,9 @@ function initTheme() {
   setTheme(saved || (prefersDark ? 'dark' : 'light'))
 }
 
-function generatePresetBackdrop(name) {
-  const cached = presetDataUrls.get(name)
-  if (cached) return cached
-
-  const canvas = document.createElement('canvas')
-  canvas.width = 1280
-  canvas.height = 720
-  const ctx = canvas.getContext('2d')
-
-  const palettes = {
-    studio: {
-      bg: ['#f5e7d5', '#d9b596', '#7b5f52'],
-      orbs: [
-        [260, 180, 320, 'rgba(255, 246, 229, 0.72)'],
-        [980, 220, 290, 'rgba(241, 183, 134, 0.45)'],
-        [680, 620, 360, 'rgba(101, 74, 62, 0.45)'],
-      ],
-      shelf: 'rgba(65, 48, 40, 0.14)',
-    },
-    twilight: {
-      bg: ['#1b2038', '#333f70', '#6d4f8c'],
-      orbs: [
-        [240, 160, 260, 'rgba(130, 165, 255, 0.35)'],
-        [1020, 210, 310, 'rgba(232, 138, 198, 0.32)'],
-        [640, 560, 340, 'rgba(20, 24, 48, 0.55)'],
-      ],
-      shelf: 'rgba(255, 255, 255, 0.06)',
-    },
-    sage: {
-      bg: ['#dce6d8', '#89a68f', '#2f4539'],
-      orbs: [
-        [290, 170, 300, 'rgba(242, 248, 236, 0.65)'],
-        [960, 250, 280, 'rgba(147, 192, 152, 0.4)'],
-        [620, 610, 350, 'rgba(34, 54, 44, 0.45)'],
-      ],
-      shelf: 'rgba(35, 55, 45, 0.12)',
-    },
-    slate: {
-      bg: ['#334155', '#1e293b', '#0f172a'],
-      orbs: [
-        [240, 180, 280, 'rgba(148, 163, 184, 0.22)'],
-        [1000, 200, 320, 'rgba(56, 189, 248, 0.16)'],
-        [640, 600, 360, 'rgba(2, 6, 23, 0.55)'],
-      ],
-      shelf: 'rgba(255, 255, 255, 0.05)',
-    },
-  }
-
-  const p = palettes[name] || palettes.studio
-  const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height)
-  grad.addColorStop(0, p.bg[0])
-  grad.addColorStop(0.55, p.bg[1])
-  grad.addColorStop(1, p.bg[2])
-  ctx.fillStyle = grad
-  ctx.fillRect(0, 0, canvas.width, canvas.height)
-
-  for (const [x, y, r, color] of p.orbs) {
-    const radial = ctx.createRadialGradient(x, y, 0, x, y, r)
-    radial.addColorStop(0, color)
-    radial.addColorStop(1, 'rgba(0, 0, 0, 0)')
-    ctx.fillStyle = radial
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
-  }
-
-  ctx.fillStyle = p.shelf
-  ctx.fillRect(0, 520, canvas.width, 200)
-  ctx.fillRect(120, 110, 260, 340)
-  ctx.fillRect(920, 150, 220, 270)
-
-  const url = canvas.toDataURL('image/jpeg', 0.92)
-  presetDataUrls.set(name, url)
-  return url
-}
-
-function getSelectedBackgroundUrl() {
-  if (currentPreset === 'custom' && activeCustomBgUrl) {
-    return activeCustomBgUrl
-  }
-  return generatePresetBackdrop(currentPreset)
-}
-
 function buildDodoEffectOptions() {
   if (currentEffect === 'none') {
     return { mode: 'none' }
-  }
-  if (currentEffect === 'image') {
-    return {
-      mode: 'image',
-      background: getSelectedBackgroundUrl(),
-    }
   }
   return {
     mode: 'blur',
@@ -173,18 +76,9 @@ function buildDodoEffectOptions() {
 }
 
 function syncSubcontrolsVisibility() {
-  const isBlur = currentEffect === 'slight' || currentEffect === 'high'
-  blurRow.hidden = !isBlur
-  backdropRow.hidden = currentEffect !== 'image'
+  blurRow.hidden = currentEffect === 'none'
   blurRadiusInput.value = String(currentBlurRadius)
   blurValueEl.textContent = `${currentBlurRadius} px`
-}
-
-function syncSwatches() {
-  for (const btn of backdropSwatches.querySelectorAll('.swatch')) {
-    const preset = btn.dataset.preset || 'custom'
-    btn.setAttribute('aria-checked', String(preset === currentPreset))
-  }
 }
 
 function syncMirror() {
@@ -205,10 +99,9 @@ function syncSplit() {
 function syncActiveUi() {
   const running = Boolean(activeSession)
   stageEmpty.hidden = running
+  stopBtn.hidden = !running
   splitBtn.disabled = !running
   snapshotBtn.disabled = !running
-  cameraLabel.textContent = running ? 'Stop' : 'Start camera'
-  cameraIcon.querySelector('use').setAttribute('href', running ? '#icon-stop' : '#icon-camera')
   syncSplit()
 }
 
@@ -237,7 +130,7 @@ function stopSession(keepSource = false) {
     rawVideo.srcObject = null
     stopSourceMedia()
     stage.style.removeProperty('--stage-aspect')
-    readoutLeft.textContent = 'Ready — click Start camera'
+    readoutLeft.textContent = ''
     readoutRight.textContent = ''
   }
   syncActiveUi()
@@ -255,7 +148,7 @@ async function startDodoOnStream(stream) {
   if (starting) return
   starting = true
   setError('')
-  readoutLeft.textContent = 'Loading MicroMatte-v3 (2.6 MB)...'
+  readoutLeft.textContent = 'Loading model...'
   readoutRight.textContent = ''
 
   try {
@@ -272,7 +165,7 @@ async function startDodoOnStream(stream) {
       tier: currentTier === 'auto' ? undefined : currentTier,
       onTelemetry: updateTelemetry,
       onError: (msg) => setError(`Worker error: ${msg}`),
-      onContextLost: (backend) => setError(`GPU context lost (${backend}). Restart camera to recover.`),
+      onContextLost: (backend) => setError(`GPU context lost (${backend}).`),
     })
 
     activeSession = session
@@ -307,23 +200,6 @@ async function startCamera() {
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err)
     setError(`Camera permission failed: ${message}`)
-  }
-}
-
-async function applyCustomBackgroundFile(file) {
-  setError('')
-  if (activeCustomBgUrl) {
-    URL.revokeObjectURL(activeCustomBgUrl)
-  }
-  activeCustomBgUrl = URL.createObjectURL(file)
-  currentPreset = 'custom'
-  currentEffect = 'image'
-  const radio = effectTabs.querySelector('input[value="image"]')
-  if (radio) radio.checked = true
-  syncSubcontrolsVisibility()
-  syncSwatches()
-  if (activeSession) {
-    await activeSession.setBackground(activeCustomBgUrl)
   }
 }
 
@@ -362,16 +238,12 @@ function updateSplitFromClientX(clientX) {
   syncSplit()
 }
 
-cameraBtn.addEventListener('click', () => {
-  if (activeSession) {
-    stopSession(false)
-  } else {
-    void startCamera()
-  }
-})
-
 startHeroBtn.addEventListener('click', () => {
   void startCamera()
+})
+
+stopBtn.addEventListener('click', () => {
+  stopSession(false)
 })
 
 effectTabs.addEventListener('change', (event) => {
@@ -388,24 +260,6 @@ blurRadiusInput.addEventListener('input', () => {
   currentBlurRadius = Number(blurRadiusInput.value)
   blurValueEl.textContent = `${currentBlurRadius} px`
   void applyCurrentEffect()
-})
-
-backdropSwatches.addEventListener('click', (event) => {
-  const btn = event.target.closest('.swatch')
-  if (!btn) return
-  if (btn === uploadBgBtn) {
-    bgFileInput.click()
-    return
-  }
-  currentPreset = btn.dataset.preset || 'studio'
-  syncSwatches()
-  void applyCurrentEffect()
-})
-
-bgFileInput.addEventListener('change', () => {
-  const file = bgFileInput.files?.[0]
-  bgFileInput.value = ''
-  if (file) void applyCustomBackgroundFile(file)
 })
 
 tierTabs.addEventListener('change', (event) => {
@@ -458,11 +312,9 @@ themeToggle.addEventListener('click', () => {
 
 window.addEventListener('beforeunload', () => {
   stopSession(false)
-  if (activeCustomBgUrl) URL.revokeObjectURL(activeCustomBgUrl)
 })
 
 initTheme()
 syncMirror()
 syncSubcontrolsVisibility()
-syncSwatches()
 syncActiveUi()

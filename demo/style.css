@@ -10,15 +10,11 @@
   --surface-gray-10: #171717;
   --surface-elevation-3: #ffffff;
   --ink-base: #ffffff;
-  --ink-gray-3: #c7c7c7;
   --ink-gray-4: #999999;
   --ink-gray-5: #7c7c7c;
   --ink-gray-6: #525252;
   --ink-gray-8: #171717;
   --ink-red-6: #ce2c2c;
-  --accent-green: #258c5c;
-  --outline-gray-2: #e2e2e2;
-  --outline-gray-3: #c7c7c7;
   --focus-ring: 2px solid #c9c9c9e5;
   --shadow-sm: 0 0 1px 0 #00000033, 0 1px 3px 0 #00000024;
   --stage-bg: #111111;
@@ -36,15 +32,11 @@
   --surface-gray-10: #f8f8f8;
   --surface-elevation-3: #383838;
   --ink-base: #171717;
-  --ink-gray-3: #424242;
   --ink-gray-4: #7a7a7a;
   --ink-gray-5: #7a7a7a;
   --ink-gray-6: #999999;
   --ink-gray-8: #d9d9d9;
   --ink-red-6: #eb4c4c;
-  --accent-green: #369768;
-  --outline-gray-2: #383838;
-  --outline-gray-3: #424242;
   --focus-ring: 3px solid #464646cc;
   --stage-bg: #0c0c0c;
 }
@@ -116,29 +108,10 @@ input {
   margin-bottom: 14px;
 }
 
-.title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .header h1 {
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.01em;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: var(--surface-gray-2);
-  color: var(--ink-gray-6);
-  font-size: 11.5px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
 }
 
 .header-actions {
@@ -186,14 +159,9 @@ input {
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 24px;
   background: radial-gradient(circle at 50% 42%, #242424 0%, #111111 72%);
-  color: #d9d9d9;
-  text-align: center;
 }
 
 .stage-empty .start-cta {
@@ -206,11 +174,6 @@ input {
 
 .stage-empty .start-cta:hover {
   background: #ededed;
-}
-
-.stage-hint {
-  font-size: 12.5px;
-  color: #999999;
 }
 
 .stage-pills {
@@ -382,7 +345,6 @@ input {
 }
 
 .slider-row,
-.backdrop-row,
 .tier-row {
   display: flex;
   align-items: center;
@@ -452,60 +414,6 @@ input {
 
 .tabs input:focus-visible + span {
   outline: var(--focus-ring);
-}
-
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.swatch {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 9px;
-  border: 1px solid var(--outline-gray-2);
-  border-radius: 8px;
-  background: var(--surface-base);
-  color: var(--ink-gray-8);
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: border-color 100ms ease, background-color 100ms ease;
-}
-
-.swatch:hover {
-  background: var(--surface-gray-2);
-}
-
-.swatch[aria-checked='true'] {
-  border-color: var(--surface-gray-10);
-  font-weight: 550;
-}
-
-.swatch-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  flex: none;
-}
-
-.swatch-studio {
-  background: linear-gradient(135deg, #f3dec3 0%, #d29c76 55%, #5d4a44 100%);
-}
-
-.swatch-twilight {
-  background: linear-gradient(135deg, #3c4f8c 0%, #6d4f8c 50%, #1d2138 100%);
-}
-
-.swatch-sage {
-  background: linear-gradient(135deg, #cad8c5 0%, #6d8c74 55%, #273830 100%);
-}
-
-.swatch-slate {
-  background: linear-gradient(135deg, #4b5563 0%, #1f2937 60%, #0f172a 100%);
 }
 
 .readout {
