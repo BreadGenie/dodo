@@ -24,7 +24,8 @@
     "dist",
     "models",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "keywords": [
     "background-blur",
@@ -56,6 +57,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "demo": "node demo/serve.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "prepublishOnly": "pnpm run build && pnpm run typecheck && pnpm run test"

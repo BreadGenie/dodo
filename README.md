@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/BreadGenie/dodo/ci.yml?branch=main&label=CI)](https://github.com/BreadGenie/dodo/actions/workflows/ci.yml)
 
-[Quickstart](#quickstart) · [API](#api) · [Architecture](#architecture) · [Training](training/README.md)
+[Live Demo](https://breadgenie.github.io/dodo/) · [Quickstart](#quickstart) · [API](#api) · [Architecture](#architecture) · [Training](training/README.md)
 
 </div>
 
@@ -25,6 +25,17 @@ Dodo runs real-time portrait matting, Apple-Portrait-Mode-style bokeh blur, and 
 | Recurrent state (FP16) | `69.1 KB` (`high`) / `41.5 KB` (`balanced`) / `24.2 KB` (`eco`) |
 | Runtime dependencies | **0** (handwritten WGSL compute + GLSL ES 3.00 shaders) |
 | GPU backends | WebGPU (preferred) with automatic WebGL2 fallback |
+
+## Live Demo
+
+Try the hosted browser demo at [`https://breadgenie.github.io/dodo/`](https://breadgenie.github.io/dodo/), or run it locally with zero extra dependencies:
+
+```bash
+pnpm build
+pnpm demo
+```
+
+Then open `http://127.0.0.1:4173/demo/` to test blur, virtual backdrops, live split-screen compare, or drop in a local video clip.
 
 ## Quickstart
 
@@ -141,9 +152,11 @@ pnpm run test
 
 PyTorch model training, dataset preparation, distillation, and FP16 export scripts live in [`training/`](training/README.md) (excluded from the published npm tarball).
 
-## License
+## License & Attribution
 
-Code, SDK, and bundled weights are licensed under the [MIT License](LICENSE).
+Code and SDK are licensed under the [MIT License](LICENSE).
+
+The shipped `models/micromatte-v3.fp16.bin` weights initialize their encoder from torchvision's ImageNet-1K `MobileNetV3-Large` (BSD 3-Clause). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full notices and license texts.
 
 <br />
 <br />

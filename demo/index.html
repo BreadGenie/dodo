@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Zero-dependency browser WebGPU & WebGL2 portrait matting, bokeh blur, and virtual backgrounds"
+    />
+    <title>Dodo</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23171717'/%3E%3Ccircle cx='8' cy='6.2' r='2.3' fill='%23fff'/%3E%3Cpath d='M4 13c.5-2.2 2-3.3 4-3.3s3.5 1.1 4 3.3' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" class="sprite" aria-hidden="true">
+      <symbol id="icon-camera" viewBox="0 0 24 24">
+        <path d="M14.5 6H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9.5a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Z" />
+        <path d="m16.5 10.5 4.5-2.5v8l-4.5-2.5" />
+      </symbol>
+      <symbol id="icon-stop" viewBox="0 0 24 24">
+        <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="icon-split" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M12 4v16" />
+      </symbol>
+      <symbol id="icon-flip" viewBox="0 0 24 24">
+        <path d="M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5" />
+      </symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <circle cx="8.5" cy="9.5" r="1.5" />
+        <path d="m21 16-5-5-6 6-2-2-5 5" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+        />
+      </symbol>
+      <symbol id="icon-github" viewBox="0 0 16 16">
+        <path
+          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+    </svg>
+
+    <div class="page">
+      <header class="header">
+        <div class="title-wrap">
+          <h1>Dodo</h1>
+          <span class="badge">2.6 MB FP16</span>
+        </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn ghost icon-only"
+            id="themeToggle"
+            aria-label="Use dark theme"
+          >
+            <svg class="icon"><use href="#icon-moon" /></svg>
+          </button>
+          <a
+            class="btn ghost icon-only"
+            href="https://github.com/BreadGenie/dodo"
+            aria-label="Dodo on GitHub"
+          >
+            <svg class="icon"><use href="#icon-github" /></svg>
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section id="workspace" aria-label="Live portrait matting preview">
+          <div class="stage" id="stage" data-split="false" style="--split: 50%">
+            <div class="stage-layer">
+              <video id="rawVideo" playsinline muted autoplay></video>
+            </div>
+            <div class="stage-layer processed-layer" id="processedLayer">
+              <video id="dodoVideo" playsinline muted autoplay></video>
+            </div>
+
+            <div class="stage-empty" id="stageEmpty">
+              <button type="button" class="btn solid start-cta" id="startHeroBtn">
+                <svg class="icon"><use href="#icon-camera" /></svg>
+                <span>Start camera</span>
+              </button>
+              <p class="stage-hint">Runs 100% locally in your browser via WebGPU / WebGL2</p>
+            </div>
+
+            <div class="stage-pills" id="stagePills" hidden>
+              <span class="stage-pill" id="pillLeft">Original</span>
+              <span class="stage-pill" id="pillRight">Dodo</span>
+            </div>
+
+            <div
+              class="split-handle"
+              id="splitHandle"
+              role="slider"
+              tabindex="0"
+              aria-label="Compare original and Dodo"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+              hidden
+            >
+              <span class="split-knob" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button type="button" class="btn solid" id="cameraBtn">
+              <svg class="icon" id="cameraIcon"><use href="#icon-camera" /></svg>
+              <span id="cameraLabel">Start camera</span>
+            </button>
+
+            <div class="tabs" id="effectTabs" role="radiogroup" aria-label="Background effect">
+              <label><input type="radio" name="effect" value="none" /><span>Off</span></label>
+              <label><input type="radio" name="effect" value="slight" /><span>Slight</span></label>
+              <label><input type="radio" name="effect" value="high" checked /><span>High</span></label>
+              <label><input type="radio" name="effect" value="image" /><span>Backdrop</span></label>
+            </div>
+
+            <div class="control-actions">
+              <button
+                type="button"
+                class="btn subtle"
+                id="splitBtn"
+                aria-pressed="false"
+                disabled
+              >
+                <svg class="icon"><use href="#icon-split" /></svg>
+                <span>Compare</span>
+              </button>
+              <button
+                type="button"
+                class="btn ghost icon-only"
+                id="mirrorBtn"
+                aria-pressed="true"
+                aria-label="Toggle mirror"
+                title="Mirror preview"
+              >
+                <svg class="icon"><use href="#icon-flip" /></svg>
+              </button>
+              <button
+                type="button"
+                class="btn ghost icon-only"
+                id="snapshotBtn"
+                aria-label="Download snapshot"
+                title="Download PNG snapshot"
+                disabled
+              >
+                <svg class="icon"><use href="#icon-download" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="subcontrols">
+            <div class="slider-row" id="blurRow">
+              <label class="control-label" for="blurRadius">Blur</label>
+              <input type="range" id="blurRadius" min="4" max="32" step="1" value="18" />
+              <span class="slider-value" id="blurValue">18 px</span>
+            </div>
+
+            <div class="backdrop-row" id="backdropRow" hidden>
+              <span class="control-label">Backdrop</span>
+              <div class="swatches" id="backdropSwatches" role="radiogroup" aria-label="Backdrop preset">
+                <button type="button" class="swatch" data-preset="studio" aria-checked="true">
+                  <span class="swatch-dot swatch-studio"></span>
+                  <span>Studio</span>
+                </button>
+                <button type="button" class="swatch" data-preset="twilight" aria-checked="false">
+                  <span class="swatch-dot swatch-twilight"></span>
+                  <span>Twilight</span>
+                </button>
+                <button type="button" class="swatch" data-preset="sage" aria-checked="false">
+                  <span class="swatch-dot swatch-sage"></span>
+                  <span>Sage</span>
+                </button>
+                <button type="button" class="swatch" data-preset="slate" aria-checked="false">
+                  <span class="swatch-dot swatch-slate"></span>
+                  <span>Slate</span>
+                </button>
+                <button type="button" class="swatch" id="uploadBgBtn" aria-checked="false">
+                  <svg class="icon"><use href="#icon-image" /></svg>
+                  <span>Custom</span>
+                </button>
+              </div>
+              <input type="file" id="bgFileInput" accept="image/*" hidden />
+            </div>
+
+            <div class="tier-row">
+              <span class="control-label" id="tierLabel">Tier</span>
+              <div class="tabs" id="tierTabs" role="radiogroup" aria-labelledby="tierLabel">
+                <label><input type="radio" name="tier" value="auto" checked /><span>Auto</span></label>
+                <label><input type="radio" name="tier" value="high" /><span>High</span></label>
+                <label><input type="radio" name="tier" value="balanced" /><span>Balanced</span></label>
+                <label><input type="radio" name="tier" value="eco" /><span>Eco</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="readout">
+            <span id="readoutLeft">Ready — click Start camera or drop a video</span>
+            <span class="time" id="readoutRight"></span>
+          </div>
+          <p class="error" id="error" role="alert" hidden></p>
+        </section>
+
+        <button type="button" class="drop" id="drop">
+          <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="6" y="10" width="36" height="28" rx="5" />
+            <circle cx="18" cy="21" r="3" />
+            <path class="drop-accent" d="m11 33 8-8 6 6 5-5 7 7" />
+          </svg>
+          <span id="dropText" aria-live="polite">
+            Drop a video (.mp4 / .webm) to test, or an image to use as backdrop
+          </span>
+        </button>
+        <input
+          type="file"
+          id="fileInput"
+          accept="video/mp4,video/webm,video/*,image/*"
+          hidden
+        />
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
