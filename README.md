@@ -1,30 +1,45 @@
-# @frappe/dodo
+<div align="center" markdown="1">
 
-> Make your messy background extinct.
+<h1>Dodo (<code>@frappe/dodo</code>)</h1>
 
-Zero-dependency browser **WebGPU & WebGL2** portrait matting, Apple-Portrait-Mode-style bokeh blur, and virtual backgrounds — powered by a **2.6 MB FP16** recurrent neural model (`MicroMatte-v3`).
+**Make your messy background extinct**
 
-- **Zero runtime dependencies** — no ONNX Runtime, no TensorFlow.js, no MediaPipe WASM. Pure WGSL compute shaders + GLSL ES 3.00 fallback.
-- **2.6 MB bundled weights** — works out of the box with Vite, Webpack 5, Next.js, Rspack, and native ESM CDNs, with optional `modelBaseUrl` override.
-- **Apple-style GPU compositor** — linear-light RGB Gamma Fast Guided Filter (RGB-FGF), Vogel-spiral bokeh blur (or Dual-Kawase on lighter tiers), edge light-wrap, background island suppression, and motion-aware temporal alpha stabilization.
-- **Adaptive quality & mobile-ready** — automatic `high` / `balanced` / `eco` tier switching with hysteresis, `15 ↔ 30 fps` motion-adaptive inference cadence, and automatic portrait orientation swap for vertical phone cameras.
-- **Off-main-thread Worker transport** — uses `MediaStreamTrackProcessor` + `VideoTrackGenerator` + `OffscreenCanvas` when available, with automatic `requestVideoFrameCallback` + WebGL2 fallback.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/BreadGenie/dodo/ci.yml?branch=main&label=CI)](https://github.com/BreadGenie/dodo/actions/workflows/ci.yml)
 
-## Install
+[Quickstart](#quickstart) · [API](#api) · [Architecture](#architecture) · [Training](training/README.md)
+
+</div>
+
+## Dodo
+
+Dodo runs real-time portrait matting, Apple-Portrait-Mode-style bokeh blur, and virtual backgrounds directly in the browser with zero runtime dependencies, zero external ML runtimes (no ONNX Runtime, TensorFlow.js, or MediaPipe WASM), and automatic WebGPU → WebGL2 fallback.
+
+## Headline Metrics
+
+| Metric | Value |
+| --- | --- |
+| Package tarball (gzip) | **2.7 MB** (`2.60 MB` FP16 weights + runtime + worker) |
+| Model weights (`micromatte-v3.fp16.bin`) | `2,602,368` bytes (`1,301,156` params, `75` fused ops, `150` FP16 tensors) |
+| Compute (`high` / `balanced` / `eco`) | `349M` / `210M` / `123M` MACs per inferred frame |
+| Recurrent state (FP16) | `69.1 KB` (`high`) / `41.5 KB` (`balanced`) / `24.2 KB` (`eco`) |
+| Runtime dependencies | **0** (handwritten WGSL compute + GLSL ES 3.00 shaders) |
+| GPU backends | WebGPU (preferred) with automatic WebGL2 fallback |
+
+## Quickstart
+
+Install the package:
 
 ```bash
 npm install @frappe/dodo
-# or
-pnpm add @frappe/dodo
 ```
 
-## Quick Start
+### One-line `MediaStream` API
 
 ```ts
 import { createDodo } from '@frappe/dodo'
 
 const rawStream = await navigator.mediaDevices.getUserMedia({ video: true })
-
 const dodo = await createDodo(rawStream, {
   mode: 'blur',
   blur: 'high', // 'slight' | 'high' | number (0..1)
@@ -38,15 +53,28 @@ await dodo.setBackground('/backgrounds/studio.jpg')
 // Adjust blur dynamically
 await dodo.setEffect({ mode: 'blur', blur: 'slight' })
 
-// Clean up GPU & worker resources
+// Release GPU textures, buffers, and worker
 dodo.dispose()
+```
+
+### Self-Hosting Weights or Worker (Optional)
+
+By default, `@frappe/dodo` resolves its bundled `models/manifest.json`, `models/micromatte-v3.fp16.bin`, and `dist/worker.js` via static `new URL(..., import.meta.url)` references, which Vite, Webpack 5, Next.js, Rspack, and ESM CDNs handle automatically.
+
+For strict CSP or custom CDNs, copy `node_modules/@frappe/dodo/models/*` and `node_modules/@frappe/dodo/dist/worker.js` to a static directory and pass explicit URLs:
+
+```ts
+const dodo = await createDodo(rawStream, {
+  modelBaseUrl: '/dodo-models',
+  workerUrl: '/dodo-worker.js',
+})
 ```
 
 ## API
 
 ### `createDodo(inputStream, options?)`
 
-Creates a managed real-time video effects session returning a `DodoSession`.
+Returns a `Promise<DodoSession>`.
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -55,12 +83,12 @@ Creates a managed real-time video effects session returning a `DodoSession`.
 | `blurRadius` | `number` | — | Explicit blur radius in pixels (`0..48`) |
 | `background` | `string \| ImageBitmap \| HTMLImageElement \| null` | `null` | Virtual background source when `mode === 'image'` |
 | `edgeWrapStrength` | `number` | `0.12` | Subtle background light bleed around silhouette edges |
-| `bokehHighlightBoost` | `number` | `0.45` | Highlight pop for optical bokeh circles |
+| `bokehHighlightBoost` | `number` | `0.45` | Specular highlight pop for optical bokeh circles |
 | `ditherEnabled` | `boolean` | `true` | Interleaved gradient noise dither to prevent 8-bit banding |
-| `tier` | `'high' \| 'balanced' \| 'eco'` | auto | Starting quality tier (`balanced` on mobile/touch, `high` on desktop) |
+| `tier` | `'high' \| 'balanced' \| 'eco'` | auto | Starting tier (`balanced` on mobile/touch, `high` on desktop) |
 | `backend` | `'webgpu' \| 'webgl2'` | auto | Preferred GPU backend |
 | `modelBaseUrl` | `string` | bundled | Base URL hosting `manifest.json` + `micromatte-v3.fp16.bin` |
-| `modelUrls` | `{ manifestUrl: string; weightsUrl: string }` | bundled | Explicit asset URLs (e.g. hashed CDN assets) |
+| `modelUrls` | `{ manifestUrl: string; weightsUrl: string }` | bundled | Explicit asset URLs (e.g. content-hashed assets) |
 | `workerUrl` | `string \| URL` | bundled | Custom Worker script URL for strict CSP setups |
 | `onTelemetry` | `(t: PipelineTelemetry) => void` | — | 1 Hz FPS, latency, tier, and backend telemetry callback |
 | `onError` | `(message: string) => void` | — | Runtime / worker error callback |
@@ -68,25 +96,31 @@ Creates a managed real-time video effects session returning a `DodoSession`.
 
 ### `DodoSession`
 
-- `stream: MediaStream` — processed output stream (pass to `<video>` or `RTCPeerConnection`).
-- `setEffect(patch)` — update `mode`, `blur`, `blurRadius`, `background`, `edgeWrapStrength`, `bokehHighlightBoost`, or `ditherEnabled` live.
-- `setBackground(source)` — set a virtual background (`string | ImageBitmap | HTMLImageElement`) and switch to `'image'` mode, or pass `null` to clear.
-- `setPaused(paused)` — bypass processing while keeping the stream alive.
-- `resetMatte()` — clear recurrent neural state & temporal history (e.g. after camera switch).
-- `getTelemetry()` / `getCapabilities()` — inspect active backend (`webgpu` / `webgl2`), transport, FPS, p50/p95 frame time, and quality tier.
-- `dispose()` — stop processing and release all GPU textures, buffers, and workers.
+- `stream: MediaStream` — processed output stream for `<video>` or `RTCPeerConnection`
+- `setEffect(patch)` — update `mode`, `blur`, `blurRadius`, `background`, `edgeWrapStrength`, `bokehHighlightBoost`, or `ditherEnabled` live
+- `setBackground(source)` — set a virtual background (`string | ImageBitmap | HTMLImageElement`) and switch to `'image'` mode, or pass `null` to clear
+- `setPaused(paused)` — bypass processing while keeping the stream alive
+- `resetMatte()` — clear recurrent neural state and temporal history (e.g. after switching cameras)
+- `getTelemetry()` / `getCapabilities()` — inspect active backend, transport, FPS, p50/p95 frame time, and quality tier
+- `dispose()` — stop processing and destroy all GPU textures, buffers, and workers
 
 ### Low-Level Exports
 
-For custom pipelines, canvas rendering, or custom matte providers:
+- `AppleStyleCompositor` — standalone WebGPU / WebGL2 compositor (RGB Gamma-FGF, island suppression, temporal stabilizer, bokeh / Dual-Kawase blur)
+- `MicroMatteProvider` — standalone WebGPU / WebGL2 recurrent neural matte provider
+- `VideoEffectsTransport` — off-main-thread Worker breakout-box / `rVFC` transport layer
+- `AdaptiveQualityController`, `TIER_CONFIGS`, `orientTierConfig`, `detectDefaultTier`, `computeCoverTransform`, `resolveBlurRadiusPx`
+- `loadMicroMatteBundle`, `probeModelAvailability`, `getDefaultModelUrls`, `clearMicroMatteBundleCache`
 
-- `AppleStyleCompositor` — standalone WebGPU / WebGL2 compositor (RGB Gamma-FGF, island suppression, temporal stabilizer, Vogel bokeh / Dual-Kawase blur).
-- `MicroMatteProvider` — standalone WebGPU / WebGL2 recurrent neural matte provider.
-- `VideoEffectsTransport` — Web Worker breakout-box / `rVFC` transport layer.
-- `AdaptiveQualityController`, `TIER_CONFIGS`, `orientTierConfig`, `detectDefaultTier`, `computeCoverTransform`, `resolveBlurRadiusPx`.
-- `loadMicroMatteBundle`, `probeModelAvailability`, `getDefaultModelUrls`, `clearMicroMatteBundleCache`.
+## Architecture
 
-## Adaptive Quality Tiers
+- **Backbone (`MicroMatte-v3`)**: Pretrained `MobileNetV3-Large` (`features[0..13]`, dilated stride-16 context) + `LRASPPContext` + dual `DSConvGRU` temporal recurrence (`r1 = 64`, `r2 = 20`) outputting full-resolution alpha + foreground residual (`1,301,156` fused FP16 params, SHA-256 verified on load).
+- **RGB Gamma-FGF**: Linear-light 3-channel RGB Fast Guided Filter (`radius = 2`, `eps = 1e-4`) refining hair and shoulder silhouettes at guide resolution.
+- **Temporal & Spatial Stabilization**: `84×48` connected-component island suppression (removes detached background false positives) paired with motion-aware perceptual temporal alpha smoothing.
+- **Optical Compositor**: 24-tap Vogel-spiral bokeh (`high`) or Dual-Kawase blur (`balanced` / `eco`), edge light-wrap, and interleaved gradient noise dithering.
+- **Transport**: Dedicated Web Worker using `MediaStreamTrackProcessor` + `VideoTrackGenerator` + `OffscreenCanvas` where available, falling back seamlessly to `requestVideoFrameCallback` + WebGL2.
+
+### Adaptive Quality Tiers
 
 | Tier | Inference | RGB-FGF Guide | Blur Kernel | Base Infer FPS |
 | --- | --- | --- | --- | --- |
@@ -94,26 +128,9 @@ For custom pipelines, canvas rendering, or custom matte providers:
 | `balanced` | `256×144` | `480×270` | Dual-Kawase | `15` (`30` on motion) |
 | `eco` | `192×112` | `320×180` | Dual-Kawase | `15` (`30` on motion) |
 
-Portrait cameras (`height > width`) automatically swap inference, FGF, and island-suppression dimensions (e.g. `320×192 → 192×320`).
+Steps down when 1 s EMA frame time stays `> 22 ms` for `2 s`, steps back up below `12 ms` for `5 s`, and automatically swaps dimensions for portrait phone cameras (`height > width`).
 
-## Self-Hosting Weights or Worker (Optional)
-
-By default, `@frappe/dodo` resolves its bundled `models/manifest.json`, `models/micromatte-v3.fp16.bin`, and `dist/worker.js` via static `new URL(..., import.meta.url)` references. Vite, Webpack 5, and ESM CDNs handle these automatically.
-
-For strict CSP or custom CDNs, copy `node_modules/@frappe/dodo/models/*` and `node_modules/@frappe/dodo/dist/worker.js` to your static host and pass:
-
-```ts
-const dodo = await createDodo(rawStream, {
-  modelBaseUrl: '/static/dodo-models',
-  workerUrl: '/static/dodo-worker.js',
-})
-```
-
-## Model Training & Export
-
-PyTorch architecture, dataset prep, distillation/training scripts, and FP16 exporter live under [`training/`](./training/README.md) (excluded from the published npm tarball).
-
-## Development
+## Building From Source
 
 ```bash
 pnpm install
@@ -122,6 +139,20 @@ pnpm run typecheck
 pnpm run test
 ```
 
+PyTorch model training, dataset preparation, distillation, and FP16 export scripts live in [`training/`](training/README.md) (excluded from the published npm tarball).
+
 ## License
 
-MIT © Frappe Technologies Pvt. Ltd.
+Code, SDK, and bundled weights are licensed under the [MIT License](LICENSE).
+
+<br />
+<br />
+<div align="center">
+	<a href="https://frappe.io" target="_blank">
+		<picture>
+			<source media="(prefers-color-scheme: light)" srcset="https://frappe.io/files/Frappe-black.png">
+			<source media="(prefers-color-scheme: dark)" srcset="https://frappe.io/files/Frappe-white.png">
+			<img src="https://frappe.io/files/Frappe-black.png" alt="Frappe Technologies" height="28" />
+		</picture>
+	</a>
+</div>
