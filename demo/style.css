@@ -151,7 +151,9 @@ input {
 .stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--stage-aspect, 16 / 9);
+  max-height: 70vh;
+  margin: 0 auto;
   border-radius: 14px;
   overflow: hidden;
   background: var(--stage-bg);
@@ -528,54 +530,13 @@ input {
   line-height: 1.5;
 }
 
-.drop {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  height: 132px;
-  margin-top: 24px;
-  padding: 16px;
-  border: 1.5px dashed var(--outline-gray-3);
-  border-radius: 14px;
-  background: transparent;
-  color: var(--ink-gray-6);
-  cursor: pointer;
-  transition: background-color 100ms ease, border-color 100ms ease, color 100ms ease;
-}
-
-.drop-icon {
-  width: 40px;
-  height: 40px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 150ms ease;
-}
-
-.drop-accent {
-  stroke: var(--accent-green);
-  stroke-width: 2;
-}
-
-.drop:hover,
-.drop.dragging {
-  border-color: var(--ink-gray-5);
-  background: var(--surface-gray-1);
-  color: var(--ink-gray-8);
-}
-
-.drop.dragging .drop-icon {
-  transform: translateY(-3px) scale(1.06);
-}
-
 @media (max-width: 600px) {
   .page {
-    padding-top: 24px;
+    padding-top: 20px;
+  }
+
+  .stage {
+    aspect-ratio: var(--stage-aspect, 3 / 4);
   }
 
   .control-actions {

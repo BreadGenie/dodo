@@ -428,6 +428,7 @@ function createMockGl2Context() {
   const deletedShaders = new Set<object>()
   const fboToTexture = new Map<object, object>()
   const texDims = new Map<object, { width: number; height: number }>()
+  const requestedExtensions: string[] = []
   const unitToTexture = new Map<number, object>()
   const uniformValues = new Map<string, number>()
   const programSamplerUnits = new Map<object, Set<number>>()
@@ -536,6 +537,10 @@ function createMockGl2Context() {
     texParameteri() {},
     texStorage2D() {},
     pixelStorei() {},
+    getExtension(name: string) {
+      requestedExtensions.push(name)
+      return {}
+    },
     texImage2D(_target: number, _level: number, _internalFmt: number, w: number, h: number) {
       const bound = unitToTexture.get(activeUnit)
       if (bound) texDims.set(bound, { width: w, height: h })
@@ -624,6 +629,8 @@ function createMockGl2Context() {
   return {
     gl: glObj as unknown as WebGL2RenderingContext,
     textures,
+    texDims,
+    requestedExtensions,
     deletedTextures,
     fbos,
     deletedFbos,
@@ -1400,5 +1407,33 @@ describe('MicroMatte-v3 manifest, reference CPU, WebGPU, and WebGL2 safety', () 
     for (const shader of mock.shaders) {
       expect(mock.deletedShaders.has(shader)).toBe(true)
     }
+  })
+
+  it('keeps all v3 WebGL2 portrait textures within 4096px mobile GPU limit', async () => {
+    const { rawManifest, weightsBuf } = buildSyntheticV3Bundle(192, 320)
+    const bundle = createLoadedModelBundle(parseModelManifest(rawManifest), weightsBuf)
+
+    const mock = createMockGl2Context()
+    const provider = new MicroMatteProvider({ bundle })
+    await provider.init('webgl2', mock.gl)
+    expect(mock.requestedExtensions).toContain('EXT_color_buffer_float')
+    expect(mock.requestedExtensions).toContain('EXT_color_buffer_half_float')
+
+    const inputTex = mock.gl.createTexture() as WebGLTexture
+    for (const [targetW, targetH] of [
+      [144, 256],
+      [192, 320],
+    ] as const) {
+      const out = provider.inferWebGL2(mock.gl, inputTex, true, targetW, targetH)
+      expect(out).not.toBeNull()
+      expect(out!.width).toBe(targetW)
+      expect(out!.height).toBe(targetH)
+      for (const dims of mock.texDims.values()) {
+        expect(dims.width).toBeLessThanOrEqual(4096)
+        expect(dims.height).toBeLessThanOrEqual(4096)
+      }
+    }
+
+    provider.dispose()
   })
 })

@@ -1059,6 +1059,9 @@ export class MicroMatteProvider implements MatteProvider {
   }
 
   private initWebGL2(gl: WebGL2RenderingContext, bundle: LoadedModelBundle): void {
+    gl.getExtension('EXT_color_buffer_float')
+    gl.getExtension('EXT_color_buffer_half_float')
+
     const vert = this.compileGlShader(gl, gl.VERTEX_SHADER, INFER_FULLSCREEN_VERT_GLSL)
     try {
       this.glPrograms = {
@@ -1166,15 +1169,15 @@ export class MicroMatteProvider implements MatteProvider {
     this.gl = gl
   }
 
-  private createGlTarget(
+  private createGlTargetWithHeight(
     gl: WebGL2RenderingContext,
     channels: number,
     spatialH: number,
     spatialW: number,
+    texH: number,
     allTargets: GlTarget[],
     linearFilter = false,
   ): GlTarget {
-    const texH = channelGroups(channels) * spatialH
     const texture = gl.createTexture()
     if (!texture) throw new Error('Failed to create WebGL2 feature texture')
     gl.bindTexture(gl.TEXTURE_2D, texture)
@@ -1199,6 +1202,18 @@ export class MicroMatteProvider implements MatteProvider {
     return target
   }
 
+  private createGlTarget(
+    gl: WebGL2RenderingContext,
+    channels: number,
+    spatialH: number,
+    spatialW: number,
+    allTargets: GlTarget[],
+    linearFilter = false,
+  ): GlTarget {
+    const texH = channelGroups(channels) * spatialH
+    return this.createGlTargetWithHeight(gl, channels, spatialH, spatialW, texH, allTargets, linearFilter)
+  }
+
   private ensureGlScratch(width: number, height: number): GlScratchSet {
     if (this.glScratch && this.glScratch.width === width && this.glScratch.height === height) {
       return this.glScratch
@@ -1206,10 +1221,11 @@ export class MicroMatteProvider implements MatteProvider {
     this.destroyGlScratch()
     const gl = this.gl!
     const bundle = this.bundle!
+    const isV3 = bundle.manifest.variant === 'v3'
     const isV2 =
       bundle.manifest.variant === 'v2' ||
       bundle.manifest.variant === 'v25' ||
-      bundle.manifest.variant === 'v3'
+      isV3
     const dims = readArchDims(bundle)
     const w2 = width / 2
     const h2 = height / 2
@@ -1224,6 +1240,12 @@ export class MicroMatteProvider implements MatteProvider {
 
     const allTargets: GlTarget[] = []
     const scratchMaxC = Math.max(dims.c3 * 2, dims.d2 + dims.c0 + 3, dims.d1 + dims.c1, dims.d0 + dims.c2)
+    const tmpTexH = Math.max(
+      channelGroups(Math.max(dims.c0 * 4, dims.d2 + dims.c0 + 3, isV3 ? 64 : 0)) * h2,
+      channelGroups(Math.max(dims.c1 * 4, dims.d1 + dims.c1, isV2 ? 72 : 0)) * h4,
+      channelGroups(Math.max(dims.c2 * 6, dims.d0 + dims.c2, isV3 ? 240 : isV2 ? 96 : 0)) * h8,
+      channelGroups(dims.c3 * 2) * h16,
+    )
     let gapMaxC = dims.c3 * 2
     for (const spec of bundle.manifest.tensors) {
       if (spec.name.endsWith('.se.fc1.weight') && spec.shape.length === 4) {
@@ -1245,11 +1267,11 @@ export class MicroMatteProvider implements MatteProvider {
       enc1: this.createGlTarget(gl, dims.c1, h4, w4, allTargets),
       enc2: this.createGlTarget(gl, dims.c2, h8, w8, allTargets),
       enc3: this.createGlTarget(gl, dims.c3, h16, w16, allTargets),
-      tmpA: this.createGlTarget(gl, scratchMaxC, h2, w2, allTargets),
-      tmpB: this.createGlTarget(gl, scratchMaxC, h2, w2, allTargets),
-      tmpC: this.createGlTarget(gl, scratchMaxC, h2, w2, allTargets),
-      tmpD: this.createGlTarget(gl, scratchMaxC, h2, w2, allTargets),
-      tmpE: this.createGlTarget(gl, scratchMaxC, h2, w2, allTargets),
+      tmpA: this.createGlTargetWithHeight(gl, scratchMaxC, h2, w2, tmpTexH, allTargets),
+      tmpB: this.createGlTargetWithHeight(gl, scratchMaxC, h2, w2, tmpTexH, allTargets),
+      tmpC: this.createGlTargetWithHeight(gl, scratchMaxC, h2, w2, tmpTexH, allTargets),
+      tmpD: this.createGlTargetWithHeight(gl, scratchMaxC, h2, w2, tmpTexH, allTargets),
+      tmpE: this.createGlTargetWithHeight(gl, scratchMaxC, h2, w2, tmpTexH, allTargets),
       enc16A: isV2 ? this.createGlTarget(gl, Math.max(dims.c3 * 2, gapMaxC), h16, w16, allTargets) : null,
       enc16B: isV2 ? this.createGlTarget(gl, Math.max(dims.c3 * 2, gapMaxC), h16, w16, allTargets) : null,
       dec4Cat: isV2 ? this.createGlTarget(gl, dims.dec3Out + 3, height, width, allTargets) : null,

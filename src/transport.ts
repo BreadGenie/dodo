@@ -371,6 +371,8 @@ export class VideoEffectsTransport {
     video.muted = true
     video.playsInline = true
     video.autoplay = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
     video.srcObject = inputStream
     await video.play().catch(() => undefined)
 

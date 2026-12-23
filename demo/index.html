@@ -218,28 +218,11 @@
           </div>
 
           <div class="readout">
-            <span id="readoutLeft">Ready — click Start camera or drop a video</span>
+            <span id="readoutLeft">Ready — click Start camera</span>
             <span class="time" id="readoutRight"></span>
           </div>
           <p class="error" id="error" role="alert" hidden></p>
         </section>
-
-        <button type="button" class="drop" id="drop">
-          <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true">
-            <rect x="6" y="10" width="36" height="28" rx="5" />
-            <circle cx="18" cy="21" r="3" />
-            <path class="drop-accent" d="m11 33 8-8 6 6 5-5 7 7" />
-          </svg>
-          <span id="dropText" aria-live="polite">
-            Drop a video (.mp4 / .webm) to test, or an image to use as backdrop
-          </span>
-        </button>
-        <input
-          type="file"
-          id="fileInput"
-          accept="video/mp4,video/webm,video/*,image/*"
-          hidden
-        />
       </main>
     </div>
 

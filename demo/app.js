@@ -25,15 +25,10 @@ const bgFileInput = document.getElementById('bgFileInput')
 const readoutLeft = document.getElementById('readoutLeft')
 const readoutRight = document.getElementById('readoutRight')
 const errorEl = document.getElementById('error')
-const dropBtn = document.getElementById('drop')
-const dropText = document.getElementById('dropText')
-const fileInput = document.getElementById('fileInput')
 const themeToggle = document.getElementById('themeToggle')
 
 let activeSession = null
 let activeRawStream = null
-let activeSourceVideo = null
-let activeSourceObjectUrl = null
 let activeCustomBgUrl = null
 let currentEffect = 'high'
 let currentBlurRadius = 18
@@ -230,15 +225,6 @@ function stopSourceMedia() {
     }
     activeRawStream = null
   }
-  if (activeSourceVideo) {
-    activeSourceVideo.pause()
-    activeSourceVideo.src = ''
-    activeSourceVideo = null
-  }
-  if (activeSourceObjectUrl) {
-    URL.revokeObjectURL(activeSourceObjectUrl)
-    activeSourceObjectUrl = null
-  }
 }
 
 function stopSession(keepSource = false) {
@@ -250,10 +236,19 @@ function stopSession(keepSource = false) {
   if (!keepSource) {
     rawVideo.srcObject = null
     stopSourceMedia()
-    readoutLeft.textContent = 'Ready — click Start camera or drop a video'
+    stage.style.removeProperty('--stage-aspect')
+    readoutLeft.textContent = 'Ready — click Start camera'
     readoutRight.textContent = ''
   }
   syncActiveUi()
+}
+
+function syncStageAspect() {
+  const w = rawVideo.videoWidth
+  const h = rawVideo.videoHeight
+  if (w > 0 && h > 0) {
+    stage.style.setProperty('--stage-aspect', `${w} / ${h}`)
+  }
 }
 
 async function startDodoOnStream(stream) {
@@ -270,6 +265,7 @@ async function startDodoOnStream(stream) {
     }
     rawVideo.srcObject = stream
     await rawVideo.play().catch(() => undefined)
+    syncStageAspect()
 
     const session = await createDodo(stream, {
       ...buildDodoEffectOptions(),
@@ -282,6 +278,7 @@ async function startDodoOnStream(stream) {
     activeSession = session
     dodoVideo.srcObject = session.stream
     await dodoVideo.play().catch(() => undefined)
+    syncStageAspect()
     updateTelemetry(session.getTelemetry())
     syncActiveUi()
   } catch (err) {
@@ -313,40 +310,6 @@ async function startCamera() {
   }
 }
 
-async function startVideoFile(file) {
-  setError('')
-  stopSession(false)
-  const url = URL.createObjectURL(file)
-  activeSourceObjectUrl = url
-
-  const srcVideo = document.createElement('video')
-  srcVideo.src = url
-  srcVideo.muted = true
-  srcVideo.loop = true
-  srcVideo.playsInline = true
-  activeSourceVideo = srcVideo
-
-  try {
-    await new Promise((resolve, reject) => {
-      srcVideo.onloadedmetadata = () => resolve()
-      srcVideo.onerror = () => reject(new Error('Unsupported video format'))
-    })
-    await srcVideo.play()
-    const capture = srcVideo.captureStream || srcVideo.mozCaptureStream
-    if (typeof capture !== 'function') {
-      throw new Error('captureStream() is not supported on <video> in this browser')
-    }
-    const stream = capture.call(srcVideo)
-    activeRawStream = stream
-    dropText.textContent = `Testing video: ${file.name}`
-    await startDodoOnStream(stream)
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err)
-    setError(`Could not play video file: ${message}`)
-    stopSession(false)
-  }
-}
-
 async function applyCustomBackgroundFile(file) {
   setError('')
   if (activeCustomBgUrl) {
@@ -359,7 +322,6 @@ async function applyCustomBackgroundFile(file) {
   if (radio) radio.checked = true
   syncSubcontrolsVisibility()
   syncSwatches()
-  dropText.textContent = `Backdrop loaded: ${file.name}`
   if (activeSession) {
     await activeSession.setBackground(activeCustomBgUrl)
   }
@@ -487,36 +449,7 @@ splitHandle.addEventListener('keydown', (event) => {
   }
 })
 
-dropBtn.addEventListener('click', () => fileInput.click())
-dropBtn.addEventListener('dragover', (event) => {
-  event.preventDefault()
-  dropBtn.classList.add('dragging')
-})
-dropBtn.addEventListener('dragleave', () => dropBtn.classList.remove('dragging'))
-dropBtn.addEventListener('drop', (event) => {
-  event.preventDefault()
-  dropBtn.classList.remove('dragging')
-  const file = event.dataTransfer?.files?.[0]
-  if (!file) return
-  if (file.type.startsWith('image/')) {
-    void applyCustomBackgroundFile(file)
-  } else if (file.type.startsWith('video/')) {
-    void startVideoFile(file)
-  } else {
-    setError('Please drop a video (.mp4 / .webm) or image file.')
-  }
-})
-
-fileInput.addEventListener('change', () => {
-  const file = fileInput.files?.[0]
-  fileInput.value = ''
-  if (!file) return
-  if (file.type.startsWith('image/')) {
-    void applyCustomBackgroundFile(file)
-  } else {
-    void startVideoFile(file)
-  }
-})
+rawVideo.addEventListener('resize', syncStageAspect)
 
 themeToggle.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'

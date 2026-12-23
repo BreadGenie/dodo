@@ -1456,9 +1456,9 @@ export class AppleStyleCompositor {
     canvas.addEventListener('webglcontextlost', lostHandler)
     this.glBoundLostHandler = lostHandler
 
-    this.glFloatRenderable =
-      gl.getExtension('EXT_color_buffer_float') !== null ||
-      gl.getExtension('EXT_color_buffer_half_float') !== null
+    const hasFloatBuf = gl.getExtension('EXT_color_buffer_float') !== null
+    const hasHalfFloatBuf = gl.getExtension('EXT_color_buffer_half_float') !== null
+    this.glFloatRenderable = hasFloatBuf || hasHalfFloatBuf
 
     const vertShader = this.compileGlShader(gl, gl.VERTEX_SHADER, FULLSCREEN_VERT_GLSL)
     if (!vertShader) return false
