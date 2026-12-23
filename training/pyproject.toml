@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "micromatte"
+version = "0.1.0"
+description = "Compact recurrent portrait matting model with differentiable Fast Guided Filter and FP16 bundle export"
+requires-python = ">=3.11"
+dependencies = [
+    "torch",
+    "numpy",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+train = [
+    "datasets>=2.20",
+    "huggingface-hub>=0.24",
+    "transformers>=4.44",
+    "torchvision",
+    "timm",
+    "einops",
+    "tqdm",
+    "opencv-python-headless",
+    "imageio",
+    "imageio-ffmpeg",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["micromatte"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

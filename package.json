@@ -1,0 +1,70 @@
+{
+  "name": "@frappe/dodo",
+  "version": "0.1.0",
+  "description": "Make your messy background extinct. Zero-dependency browser WebGPU & WebGL2 portrait matting, bokeh blur, and virtual backgrounds powered by a 2.6 MB FP16 model.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "import": "./dist/worker.js"
+    },
+    "./models/*": "./models/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "models",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "background-blur",
+    "virtual-background",
+    "portrait-matting",
+    "bokeh",
+    "webgpu",
+    "webgl2",
+    "webrtc",
+    "video-effects",
+    "selfie-segmentation",
+    "micromatte",
+    "frappe",
+    "dodo"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BreadGenie/dodo.git"
+  },
+  "homepage": "https://github.com/BreadGenie/dodo#readme",
+  "bugs": {
+    "url": "https://github.com/BreadGenie/dodo/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run build && pnpm run typecheck && pnpm run test"
+  },
+  "devDependencies": {
+    "@total-typescript/shoehorn": "^0.1.2",
+    "@types/node": "^26.6.2",
+    "rolldown": "1.5.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

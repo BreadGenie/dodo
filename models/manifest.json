@@ -1,0 +1,4233 @@
+{
+  "version": 1,
+  "model": "micromatte",
+  "variant": "v3",
+  "architecture": {
+    "enc_channels": [
+      16,
+      24,
+      40,
+      160
+    ],
+    "dec_channels": [
+      64,
+      40,
+      24,
+      20
+    ],
+    "r1_channels": 64,
+    "r2_channels": 20,
+    "output_scale": 1,
+    "input_height": 192,
+    "input_width": 320,
+    "alignment_bytes": 16
+  },
+  "weights_file": "micromatte-v3.fp16.bin",
+  "sha256": "6bb0eeac0d9361c4d5ddd5dcee308f2220f88d1a4529dcb26f934b92fbb752da",
+  "byte_length": 2602368,
+  "fuse_max_abs_diff": 0.0,
+  "tensors": [
+    {
+      "name": "enc0.0.conv.weight",
+      "shape": [
+        16,
+        3,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 0,
+      "byteLength": 864
+    },
+    {
+      "name": "enc0.0.conv.bias",
+      "shape": [
+        16
+      ],
+      "dtype": "float16",
+      "offsetBytes": 864,
+      "byteLength": 32
+    },
+    {
+      "name": "enc0.1.dw.conv.weight",
+      "shape": [
+        16,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 896,
+      "byteLength": 288
+    },
+    {
+      "name": "enc0.1.dw.conv.bias",
+      "shape": [
+        16
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1184,
+      "byteLength": 32
+    },
+    {
+      "name": "enc0.1.proj.conv.weight",
+      "shape": [
+        16,
+        16,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1216,
+      "byteLength": 512
+    },
+    {
+      "name": "enc0.1.proj.conv.bias",
+      "shape": [
+        16
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1728,
+      "byteLength": 32
+    },
+    {
+      "name": "enc1.0.expand.conv.weight",
+      "shape": [
+        64,
+        16,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1760,
+      "byteLength": 2048
+    },
+    {
+      "name": "enc1.0.expand.conv.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float16",
+      "offsetBytes": 3808,
+      "byteLength": 128
+    },
+    {
+      "name": "enc1.0.dw.conv.weight",
+      "shape": [
+        64,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 3936,
+      "byteLength": 1152
+    },
+    {
+      "name": "enc1.0.dw.conv.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float16",
+      "offsetBytes": 5088,
+      "byteLength": 128
+    },
+    {
+      "name": "enc1.0.proj.conv.weight",
+      "shape": [
+        24,
+        64,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 5216,
+      "byteLength": 3072
+    },
+    {
+      "name": "enc1.0.proj.conv.bias",
+      "shape": [
+        24
+      ],
+      "dtype": "float16",
+      "offsetBytes": 8288,
+      "byteLength": 48
+    },
+    {
+      "name": "enc1.1.expand.conv.weight",
+      "shape": [
+        72,
+        24,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 8336,
+      "byteLength": 3456
+    },
+    {
+      "name": "enc1.1.expand.conv.bias",
+      "shape": [
+        72
+      ],
+      "dtype": "float16",
+      "offsetBytes": 11792,
+      "byteLength": 144
+    },
+    {
+      "name": "enc1.1.dw.conv.weight",
+      "shape": [
+        72,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 11936,
+      "byteLength": 1296
+    },
+    {
+      "name": "enc1.1.dw.conv.bias",
+      "shape": [
+        72
+      ],
+      "dtype": "float16",
+      "offsetBytes": 13232,
+      "byteLength": 144
+    },
+    {
+      "name": "enc1.1.proj.conv.weight",
+      "shape": [
+        24,
+        72,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 13376,
+      "byteLength": 3456
+    },
+    {
+      "name": "enc1.1.proj.conv.bias",
+      "shape": [
+        24
+      ],
+      "dtype": "float16",
+      "offsetBytes": 16832,
+      "byteLength": 48
+    },
+    {
+      "name": "enc2.0.expand.conv.weight",
+      "shape": [
+        72,
+        24,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 16880,
+      "byteLength": 3456
+    },
+    {
+      "name": "enc2.0.expand.conv.bias",
+      "shape": [
+        72
+      ],
+      "dtype": "float16",
+      "offsetBytes": 20336,
+      "byteLength": 144
+    },
+    {
+      "name": "enc2.0.dw.conv.weight",
+      "shape": [
+        72,
+        1,
+        5,
+        5
+      ],
+      "dtype": "float16",
+      "offsetBytes": 20480,
+      "byteLength": 3600
+    },
+    {
+      "name": "enc2.0.dw.conv.bias",
+      "shape": [
+        72
+      ],
+      "dtype": "float16",
+      "offsetBytes": 24080,
+      "byteLength": 144
+    },
+    {
+      "name": "enc2.0.se.fc1.weight",
+      "shape": [
+        24,
+        72,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 24224,
+      "byteLength": 3456
+    },
+    {
+      "name": "enc2.0.se.fc1.bias",
+      "shape": [
+        24
+      ],
+      "dtype": "float16",
+      "offsetBytes": 27680,
+      "byteLength": 48
+    },
+    {
+      "name": "enc2.0.se.fc2.weight",
+      "shape": [
+        72,
+        24,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 27728,
+      "byteLength": 3456
+    },
+    {
+      "name": "enc2.0.se.fc2.bias",
+      "shape": [
+        72
+      ],
+      "dtype": "float16",
+      "offsetBytes": 31184,
+      "byteLength": 144
+    },
+    {
+      "name": "enc2.0.proj.conv.weight",
+      "shape": [
+        40,
+        72,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 31328,
+      "byteLength": 5760
+    },
+    {
+      "name": "enc2.0.proj.conv.bias",
+      "shape": [
+        40
+      ],
+      "dtype": "float16",
+      "offsetBytes": 37088,
+      "byteLength": 80
+    },
+    {
+      "name": "enc2.1.expand.conv.weight",
+      "shape": [
+        120,
+        40,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 37168,
+      "byteLength": 9600
+    },
+    {
+      "name": "enc2.1.expand.conv.bias",
+      "shape": [
+        120
+      ],
+      "dtype": "float16",
+      "offsetBytes": 46768,
+      "byteLength": 240
+    },
+    {
+      "name": "enc2.1.dw.conv.weight",
+      "shape": [
+        120,
+        1,
+        5,
+        5
+      ],
+      "dtype": "float16",
+      "offsetBytes": 47008,
+      "byteLength": 6000
+    },
+    {
+      "name": "enc2.1.dw.conv.bias",
+      "shape": [
+        120
+      ],
+      "dtype": "float16",
+      "offsetBytes": 53008,
+      "byteLength": 240
+    },
+    {
+      "name": "enc2.1.se.fc1.weight",
+      "shape": [
+        32,
+        120,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 53248,
+      "byteLength": 7680
+    },
+    {
+      "name": "enc2.1.se.fc1.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "float16",
+      "offsetBytes": 60928,
+      "byteLength": 64
+    },
+    {
+      "name": "enc2.1.se.fc2.weight",
+      "shape": [
+        120,
+        32,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 60992,
+      "byteLength": 7680
+    },
+    {
+      "name": "enc2.1.se.fc2.bias",
+      "shape": [
+        120
+      ],
+      "dtype": "float16",
+      "offsetBytes": 68672,
+      "byteLength": 240
+    },
+    {
+      "name": "enc2.1.proj.conv.weight",
+      "shape": [
+        40,
+        120,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 68912,
+      "byteLength": 9600
+    },
+    {
+      "name": "enc2.1.proj.conv.bias",
+      "shape": [
+        40
+      ],
+      "dtype": "float16",
+      "offsetBytes": 78512,
+      "byteLength": 80
+    },
+    {
+      "name": "enc2.2.expand.conv.weight",
+      "shape": [
+        120,
+        40,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 78592,
+      "byteLength": 9600
+    },
+    {
+      "name": "enc2.2.expand.conv.bias",
+      "shape": [
+        120
+      ],
+      "dtype": "float16",
+      "offsetBytes": 88192,
+      "byteLength": 240
+    },
+    {
+      "name": "enc2.2.dw.conv.weight",
+      "shape": [
+        120,
+        1,
+        5,
+        5
+      ],
+      "dtype": "float16",
+      "offsetBytes": 88432,
+      "byteLength": 6000
+    },
+    {
+      "name": "enc2.2.dw.conv.bias",
+      "shape": [
+        120
+      ],
+      "dtype": "float16",
+      "offsetBytes": 94432,
+      "byteLength": 240
+    },
+    {
+      "name": "enc2.2.se.fc1.weight",
+      "shape": [
+        32,
+        120,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 94672,
+      "byteLength": 7680
+    },
+    {
+      "name": "enc2.2.se.fc1.bias",
+      "shape": [
+        32
+      ],
+      "dtype": "float16",
+      "offsetBytes": 102352,
+      "byteLength": 64
+    },
+    {
+      "name": "enc2.2.se.fc2.weight",
+      "shape": [
+        120,
+        32,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 102416,
+      "byteLength": 7680
+    },
+    {
+      "name": "enc2.2.se.fc2.bias",
+      "shape": [
+        120
+      ],
+      "dtype": "float16",
+      "offsetBytes": 110096,
+      "byteLength": 240
+    },
+    {
+      "name": "enc2.2.proj.conv.weight",
+      "shape": [
+        40,
+        120,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 110336,
+      "byteLength": 9600
+    },
+    {
+      "name": "enc2.2.proj.conv.bias",
+      "shape": [
+        40
+      ],
+      "dtype": "float16",
+      "offsetBytes": 119936,
+      "byteLength": 80
+    },
+    {
+      "name": "enc3.0.expand.conv.weight",
+      "shape": [
+        240,
+        40,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 120016,
+      "byteLength": 19200
+    },
+    {
+      "name": "enc3.0.expand.conv.bias",
+      "shape": [
+        240
+      ],
+      "dtype": "float16",
+      "offsetBytes": 139216,
+      "byteLength": 480
+    },
+    {
+      "name": "enc3.0.dw.conv.weight",
+      "shape": [
+        240,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 139696,
+      "byteLength": 4320
+    },
+    {
+      "name": "enc3.0.dw.conv.bias",
+      "shape": [
+        240
+      ],
+      "dtype": "float16",
+      "offsetBytes": 144016,
+      "byteLength": 480
+    },
+    {
+      "name": "enc3.0.proj.conv.weight",
+      "shape": [
+        80,
+        240,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 144496,
+      "byteLength": 38400
+    },
+    {
+      "name": "enc3.0.proj.conv.bias",
+      "shape": [
+        80
+      ],
+      "dtype": "float16",
+      "offsetBytes": 182896,
+      "byteLength": 160
+    },
+    {
+      "name": "enc3.1.expand.conv.weight",
+      "shape": [
+        200,
+        80,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 183056,
+      "byteLength": 32000
+    },
+    {
+      "name": "enc3.1.expand.conv.bias",
+      "shape": [
+        200
+      ],
+      "dtype": "float16",
+      "offsetBytes": 215056,
+      "byteLength": 400
+    },
+    {
+      "name": "enc3.1.dw.conv.weight",
+      "shape": [
+        200,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 215456,
+      "byteLength": 3600
+    },
+    {
+      "name": "enc3.1.dw.conv.bias",
+      "shape": [
+        200
+      ],
+      "dtype": "float16",
+      "offsetBytes": 219056,
+      "byteLength": 400
+    },
+    {
+      "name": "enc3.1.proj.conv.weight",
+      "shape": [
+        80,
+        200,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 219456,
+      "byteLength": 32000
+    },
+    {
+      "name": "enc3.1.proj.conv.bias",
+      "shape": [
+        80
+      ],
+      "dtype": "float16",
+      "offsetBytes": 251456,
+      "byteLength": 160
+    },
+    {
+      "name": "enc3.2.expand.conv.weight",
+      "shape": [
+        184,
+        80,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 251616,
+      "byteLength": 29440
+    },
+    {
+      "name": "enc3.2.expand.conv.bias",
+      "shape": [
+        184
+      ],
+      "dtype": "float16",
+      "offsetBytes": 281056,
+      "byteLength": 368
+    },
+    {
+      "name": "enc3.2.dw.conv.weight",
+      "shape": [
+        184,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 281424,
+      "byteLength": 3312
+    },
+    {
+      "name": "enc3.2.dw.conv.bias",
+      "shape": [
+        184
+      ],
+      "dtype": "float16",
+      "offsetBytes": 284736,
+      "byteLength": 368
+    },
+    {
+      "name": "enc3.2.proj.conv.weight",
+      "shape": [
+        80,
+        184,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 285104,
+      "byteLength": 29440
+    },
+    {
+      "name": "enc3.2.proj.conv.bias",
+      "shape": [
+        80
+      ],
+      "dtype": "float16",
+      "offsetBytes": 314544,
+      "byteLength": 160
+    },
+    {
+      "name": "enc3.3.expand.conv.weight",
+      "shape": [
+        184,
+        80,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 314704,
+      "byteLength": 29440
+    },
+    {
+      "name": "enc3.3.expand.conv.bias",
+      "shape": [
+        184
+      ],
+      "dtype": "float16",
+      "offsetBytes": 344144,
+      "byteLength": 368
+    },
+    {
+      "name": "enc3.3.dw.conv.weight",
+      "shape": [
+        184,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 344512,
+      "byteLength": 3312
+    },
+    {
+      "name": "enc3.3.dw.conv.bias",
+      "shape": [
+        184
+      ],
+      "dtype": "float16",
+      "offsetBytes": 347824,
+      "byteLength": 368
+    },
+    {
+      "name": "enc3.3.proj.conv.weight",
+      "shape": [
+        80,
+        184,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 348192,
+      "byteLength": 29440
+    },
+    {
+      "name": "enc3.3.proj.conv.bias",
+      "shape": [
+        80
+      ],
+      "dtype": "float16",
+      "offsetBytes": 377632,
+      "byteLength": 160
+    },
+    {
+      "name": "enc3.4.expand.conv.weight",
+      "shape": [
+        480,
+        80,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 377792,
+      "byteLength": 76800
+    },
+    {
+      "name": "enc3.4.expand.conv.bias",
+      "shape": [
+        480
+      ],
+      "dtype": "float16",
+      "offsetBytes": 454592,
+      "byteLength": 960
+    },
+    {
+      "name": "enc3.4.dw.conv.weight",
+      "shape": [
+        480,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 455552,
+      "byteLength": 8640
+    },
+    {
+      "name": "enc3.4.dw.conv.bias",
+      "shape": [
+        480
+      ],
+      "dtype": "float16",
+      "offsetBytes": 464192,
+      "byteLength": 960
+    },
+    {
+      "name": "enc3.4.se.fc1.weight",
+      "shape": [
+        120,
+        480,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 465152,
+      "byteLength": 115200
+    },
+    {
+      "name": "enc3.4.se.fc1.bias",
+      "shape": [
+        120
+      ],
+      "dtype": "float16",
+      "offsetBytes": 580352,
+      "byteLength": 240
+    },
+    {
+      "name": "enc3.4.se.fc2.weight",
+      "shape": [
+        480,
+        120,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 580592,
+      "byteLength": 115200
+    },
+    {
+      "name": "enc3.4.se.fc2.bias",
+      "shape": [
+        480
+      ],
+      "dtype": "float16",
+      "offsetBytes": 695792,
+      "byteLength": 960
+    },
+    {
+      "name": "enc3.4.proj.conv.weight",
+      "shape": [
+        112,
+        480,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 696752,
+      "byteLength": 107520
+    },
+    {
+      "name": "enc3.4.proj.conv.bias",
+      "shape": [
+        112
+      ],
+      "dtype": "float16",
+      "offsetBytes": 804272,
+      "byteLength": 224
+    },
+    {
+      "name": "enc3.5.expand.conv.weight",
+      "shape": [
+        672,
+        112,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 804496,
+      "byteLength": 150528
+    },
+    {
+      "name": "enc3.5.expand.conv.bias",
+      "shape": [
+        672
+      ],
+      "dtype": "float16",
+      "offsetBytes": 955024,
+      "byteLength": 1344
+    },
+    {
+      "name": "enc3.5.dw.conv.weight",
+      "shape": [
+        672,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 956368,
+      "byteLength": 12096
+    },
+    {
+      "name": "enc3.5.dw.conv.bias",
+      "shape": [
+        672
+      ],
+      "dtype": "float16",
+      "offsetBytes": 968464,
+      "byteLength": 1344
+    },
+    {
+      "name": "enc3.5.se.fc1.weight",
+      "shape": [
+        168,
+        672,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 969808,
+      "byteLength": 225792
+    },
+    {
+      "name": "enc3.5.se.fc1.bias",
+      "shape": [
+        168
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1195600,
+      "byteLength": 336
+    },
+    {
+      "name": "enc3.5.se.fc2.weight",
+      "shape": [
+        672,
+        168,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1195936,
+      "byteLength": 225792
+    },
+    {
+      "name": "enc3.5.se.fc2.bias",
+      "shape": [
+        672
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1421728,
+      "byteLength": 1344
+    },
+    {
+      "name": "enc3.5.proj.conv.weight",
+      "shape": [
+        112,
+        672,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1423072,
+      "byteLength": 150528
+    },
+    {
+      "name": "enc3.5.proj.conv.bias",
+      "shape": [
+        112
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1573600,
+      "byteLength": 224
+    },
+    {
+      "name": "enc3.6.expand.conv.weight",
+      "shape": [
+        672,
+        112,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1573824,
+      "byteLength": 150528
+    },
+    {
+      "name": "enc3.6.expand.conv.bias",
+      "shape": [
+        672
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1724352,
+      "byteLength": 1344
+    },
+    {
+      "name": "enc3.6.dw.conv.weight",
+      "shape": [
+        672,
+        1,
+        5,
+        5
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1725696,
+      "byteLength": 33600
+    },
+    {
+      "name": "enc3.6.dw.conv.bias",
+      "shape": [
+        672
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1759296,
+      "byteLength": 1344
+    },
+    {
+      "name": "enc3.6.se.fc1.weight",
+      "shape": [
+        168,
+        672,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1760640,
+      "byteLength": 225792
+    },
+    {
+      "name": "enc3.6.se.fc1.bias",
+      "shape": [
+        168
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1986432,
+      "byteLength": 336
+    },
+    {
+      "name": "enc3.6.se.fc2.weight",
+      "shape": [
+        672,
+        168,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 1986768,
+      "byteLength": 225792
+    },
+    {
+      "name": "enc3.6.se.fc2.bias",
+      "shape": [
+        672
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2212560,
+      "byteLength": 1344
+    },
+    {
+      "name": "enc3.6.proj.conv.weight",
+      "shape": [
+        160,
+        672,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2213904,
+      "byteLength": 215040
+    },
+    {
+      "name": "enc3.6.proj.conv.bias",
+      "shape": [
+        160
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2428944,
+      "byteLength": 320
+    },
+    {
+      "name": "lraspp.local_pw.conv.weight",
+      "shape": [
+        64,
+        160,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2429264,
+      "byteLength": 20480
+    },
+    {
+      "name": "lraspp.local_pw.conv.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2449744,
+      "byteLength": 128
+    },
+    {
+      "name": "lraspp.ctx_dw.conv.weight",
+      "shape": [
+        160,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2449872,
+      "byteLength": 2880
+    },
+    {
+      "name": "lraspp.ctx_dw.conv.bias",
+      "shape": [
+        160
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2452752,
+      "byteLength": 320
+    },
+    {
+      "name": "lraspp.ctx_pw.conv.weight",
+      "shape": [
+        64,
+        160,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2453072,
+      "byteLength": 20480
+    },
+    {
+      "name": "lraspp.ctx_pw.conv.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2473552,
+      "byteLength": 128
+    },
+    {
+      "name": "lraspp.global_conv.weight",
+      "shape": [
+        64,
+        160,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2473680,
+      "byteLength": 20480
+    },
+    {
+      "name": "lraspp.global_conv.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2494160,
+      "byteLength": 128
+    },
+    {
+      "name": "gru1.gates_dw.conv.weight",
+      "shape": [
+        128,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2494288,
+      "byteLength": 2304
+    },
+    {
+      "name": "gru1.gates_dw.conv.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2496592,
+      "byteLength": 256
+    },
+    {
+      "name": "gru1.gates_pw.weight",
+      "shape": [
+        128,
+        128,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2496848,
+      "byteLength": 32768
+    },
+    {
+      "name": "gru1.gates_pw.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2529616,
+      "byteLength": 256
+    },
+    {
+      "name": "gru1.cand_dw.conv.weight",
+      "shape": [
+        128,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2529872,
+      "byteLength": 2304
+    },
+    {
+      "name": "gru1.cand_dw.conv.bias",
+      "shape": [
+        128
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2532176,
+      "byteLength": 256
+    },
+    {
+      "name": "gru1.cand_pw.weight",
+      "shape": [
+        64,
+        128,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2532432,
+      "byteLength": 16384
+    },
+    {
+      "name": "gru1.cand_pw.bias",
+      "shape": [
+        64
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2548816,
+      "byteLength": 128
+    },
+    {
+      "name": "dec1.fuse_pw.conv.weight",
+      "shape": [
+        40,
+        104,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2548944,
+      "byteLength": 8320
+    },
+    {
+      "name": "dec1.fuse_pw.conv.bias",
+      "shape": [
+        40
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2557264,
+      "byteLength": 80
+    },
+    {
+      "name": "dec1.refine.fused_conv.weight",
+      "shape": [
+        40,
+        40,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2557344,
+      "byteLength": 28800
+    },
+    {
+      "name": "dec1.refine.fused_conv.bias",
+      "shape": [
+        40
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2586144,
+      "byteLength": 80
+    },
+    {
+      "name": "gru2.gates_dw.conv.weight",
+      "shape": [
+        40,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2586224,
+      "byteLength": 720
+    },
+    {
+      "name": "gru2.gates_dw.conv.bias",
+      "shape": [
+        40
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2586944,
+      "byteLength": 80
+    },
+    {
+      "name": "gru2.gates_pw.weight",
+      "shape": [
+        40,
+        40,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2587024,
+      "byteLength": 3200
+    },
+    {
+      "name": "gru2.gates_pw.bias",
+      "shape": [
+        40
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2590224,
+      "byteLength": 80
+    },
+    {
+      "name": "gru2.cand_dw.conv.weight",
+      "shape": [
+        40,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2590304,
+      "byteLength": 720
+    },
+    {
+      "name": "gru2.cand_dw.conv.bias",
+      "shape": [
+        40
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2591024,
+      "byteLength": 80
+    },
+    {
+      "name": "gru2.cand_pw.weight",
+      "shape": [
+        20,
+        40,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2591104,
+      "byteLength": 1600
+    },
+    {
+      "name": "gru2.cand_pw.bias",
+      "shape": [
+        20
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2592704,
+      "byteLength": 40
+    },
+    {
+      "name": "dec2.fuse_pw.conv.weight",
+      "shape": [
+        24,
+        64,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2592752,
+      "byteLength": 3072
+    },
+    {
+      "name": "dec2.fuse_pw.conv.bias",
+      "shape": [
+        24
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2595824,
+      "byteLength": 48
+    },
+    {
+      "name": "dec2.refine_dw.conv.weight",
+      "shape": [
+        24,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2595872,
+      "byteLength": 432
+    },
+    {
+      "name": "dec2.refine_dw.conv.bias",
+      "shape": [
+        24
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2596304,
+      "byteLength": 48
+    },
+    {
+      "name": "dec2.refine_pw.conv.weight",
+      "shape": [
+        24,
+        24,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2596352,
+      "byteLength": 1152
+    },
+    {
+      "name": "dec2.refine_pw.conv.bias",
+      "shape": [
+        24
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2597504,
+      "byteLength": 48
+    },
+    {
+      "name": "dec3.fuse_pw.conv.weight",
+      "shape": [
+        20,
+        43,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2597552,
+      "byteLength": 1720
+    },
+    {
+      "name": "dec3.fuse_pw.conv.bias",
+      "shape": [
+        20
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2599280,
+      "byteLength": 40
+    },
+    {
+      "name": "dec3.refine_dw.conv.weight",
+      "shape": [
+        20,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2599328,
+      "byteLength": 360
+    },
+    {
+      "name": "dec3.refine_dw.conv.bias",
+      "shape": [
+        20
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2599696,
+      "byteLength": 40
+    },
+    {
+      "name": "dec3.refine_pw.conv.weight",
+      "shape": [
+        20,
+        20,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2599744,
+      "byteLength": 800
+    },
+    {
+      "name": "dec3.refine_pw.conv.bias",
+      "shape": [
+        20
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2600544,
+      "byteLength": 40
+    },
+    {
+      "name": "dec4.fuse_pw.conv.weight",
+      "shape": [
+        16,
+        23,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2600592,
+      "byteLength": 736
+    },
+    {
+      "name": "dec4.fuse_pw.conv.bias",
+      "shape": [
+        16
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2601328,
+      "byteLength": 32
+    },
+    {
+      "name": "dec4.refine_dw.conv.weight",
+      "shape": [
+        16,
+        1,
+        3,
+        3
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2601360,
+      "byteLength": 288
+    },
+    {
+      "name": "dec4.refine_dw.conv.bias",
+      "shape": [
+        16
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2601648,
+      "byteLength": 32
+    },
+    {
+      "name": "dec4.refine_pw.conv.weight",
+      "shape": [
+        16,
+        16,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2601680,
+      "byteLength": 512
+    },
+    {
+      "name": "dec4.refine_pw.conv.bias",
+      "shape": [
+        16
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2602192,
+      "byteLength": 32
+    },
+    {
+      "name": "head.proj.weight",
+      "shape": [
+        4,
+        16,
+        1,
+        1
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2602224,
+      "byteLength": 128
+    },
+    {
+      "name": "head.proj.bias",
+      "shape": [
+        4
+      ],
+      "dtype": "float16",
+      "offsetBytes": 2602352,
+      "byteLength": 8
+    }
+  ],
+  "ops": [
+    {
+      "name": "enc0.0.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        3,
+        192,
+        320
+      ],
+      "outShape": [
+        1,
+        16,
+        96,
+        160
+      ],
+      "inChannels": 3,
+      "outChannels": 16,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "hardswish",
+      "weight": "enc0.0.conv.weight",
+      "bias": "enc0.0.conv.bias"
+    },
+    {
+      "name": "enc0.1.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        16,
+        96,
+        160
+      ],
+      "outShape": [
+        1,
+        16,
+        96,
+        160
+      ],
+      "inChannels": 16,
+      "outChannels": 16,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 16,
+      "activation": "relu",
+      "weight": "enc0.1.dw.conv.weight",
+      "bias": "enc0.1.dw.conv.bias"
+    },
+    {
+      "name": "enc0.1.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        16,
+        96,
+        160
+      ],
+      "outShape": [
+        1,
+        16,
+        96,
+        160
+      ],
+      "inChannels": 16,
+      "outChannels": 16,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc0.1.proj.conv.weight",
+      "bias": "enc0.1.proj.conv.bias"
+    },
+    {
+      "name": "enc1.0.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        16,
+        96,
+        160
+      ],
+      "outShape": [
+        1,
+        64,
+        96,
+        160
+      ],
+      "inChannels": 16,
+      "outChannels": 64,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu",
+      "weight": "enc1.0.expand.conv.weight",
+      "bias": "enc1.0.expand.conv.bias"
+    },
+    {
+      "name": "enc1.0.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        64,
+        96,
+        160
+      ],
+      "outShape": [
+        1,
+        64,
+        48,
+        80
+      ],
+      "inChannels": 64,
+      "outChannels": 64,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 64,
+      "activation": "relu",
+      "weight": "enc1.0.dw.conv.weight",
+      "bias": "enc1.0.dw.conv.bias"
+    },
+    {
+      "name": "enc1.0.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        64,
+        48,
+        80
+      ],
+      "outShape": [
+        1,
+        24,
+        48,
+        80
+      ],
+      "inChannels": 64,
+      "outChannels": 24,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc1.0.proj.conv.weight",
+      "bias": "enc1.0.proj.conv.bias"
+    },
+    {
+      "name": "enc1.1.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        24,
+        48,
+        80
+      ],
+      "outShape": [
+        1,
+        72,
+        48,
+        80
+      ],
+      "inChannels": 24,
+      "outChannels": 72,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu",
+      "weight": "enc1.1.expand.conv.weight",
+      "bias": "enc1.1.expand.conv.bias"
+    },
+    {
+      "name": "enc1.1.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        72,
+        48,
+        80
+      ],
+      "outShape": [
+        1,
+        72,
+        48,
+        80
+      ],
+      "inChannels": 72,
+      "outChannels": 72,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 72,
+      "activation": "relu",
+      "weight": "enc1.1.dw.conv.weight",
+      "bias": "enc1.1.dw.conv.bias"
+    },
+    {
+      "name": "enc1.1.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        72,
+        48,
+        80
+      ],
+      "outShape": [
+        1,
+        24,
+        48,
+        80
+      ],
+      "inChannels": 72,
+      "outChannels": 24,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc1.1.proj.conv.weight",
+      "bias": "enc1.1.proj.conv.bias"
+    },
+    {
+      "name": "enc2.0.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        24,
+        48,
+        80
+      ],
+      "outShape": [
+        1,
+        72,
+        48,
+        80
+      ],
+      "inChannels": 24,
+      "outChannels": 72,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu",
+      "weight": "enc2.0.expand.conv.weight",
+      "bias": "enc2.0.expand.conv.bias"
+    },
+    {
+      "name": "enc2.0.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        72,
+        48,
+        80
+      ],
+      "outShape": [
+        1,
+        72,
+        24,
+        40
+      ],
+      "inChannels": 72,
+      "outChannels": 72,
+      "kernelSize": [
+        5,
+        5
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        2,
+        2
+      ],
+      "dilation": 1,
+      "groups": 72,
+      "activation": "relu",
+      "weight": "enc2.0.dw.conv.weight",
+      "bias": "enc2.0.dw.conv.bias"
+    },
+    {
+      "name": "enc2.0.se.fc1",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        72,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        24,
+        1,
+        1
+      ],
+      "inChannels": 72,
+      "outChannels": 24,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc2.0.se.fc1.weight",
+      "bias": "enc2.0.se.fc1.bias"
+    },
+    {
+      "name": "enc2.0.se.fc2",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        24,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        72,
+        1,
+        1
+      ],
+      "inChannels": 24,
+      "outChannels": 72,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc2.0.se.fc2.weight",
+      "bias": "enc2.0.se.fc2.bias"
+    },
+    {
+      "name": "enc2.0.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        72,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "inChannels": 72,
+      "outChannels": 40,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc2.0.proj.conv.weight",
+      "bias": "enc2.0.proj.conv.bias"
+    },
+    {
+      "name": "enc2.1.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        120,
+        24,
+        40
+      ],
+      "inChannels": 40,
+      "outChannels": 120,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu",
+      "weight": "enc2.1.expand.conv.weight",
+      "bias": "enc2.1.expand.conv.bias"
+    },
+    {
+      "name": "enc2.1.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        120,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        120,
+        24,
+        40
+      ],
+      "inChannels": 120,
+      "outChannels": 120,
+      "kernelSize": [
+        5,
+        5
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        2,
+        2
+      ],
+      "dilation": 1,
+      "groups": 120,
+      "activation": "relu",
+      "weight": "enc2.1.dw.conv.weight",
+      "bias": "enc2.1.dw.conv.bias"
+    },
+    {
+      "name": "enc2.1.se.fc1",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        120,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        32,
+        1,
+        1
+      ],
+      "inChannels": 120,
+      "outChannels": 32,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc2.1.se.fc1.weight",
+      "bias": "enc2.1.se.fc1.bias"
+    },
+    {
+      "name": "enc2.1.se.fc2",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        32,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        120,
+        1,
+        1
+      ],
+      "inChannels": 32,
+      "outChannels": 120,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc2.1.se.fc2.weight",
+      "bias": "enc2.1.se.fc2.bias"
+    },
+    {
+      "name": "enc2.1.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        120,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "inChannels": 120,
+      "outChannels": 40,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc2.1.proj.conv.weight",
+      "bias": "enc2.1.proj.conv.bias"
+    },
+    {
+      "name": "enc2.2.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        120,
+        24,
+        40
+      ],
+      "inChannels": 40,
+      "outChannels": 120,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu",
+      "weight": "enc2.2.expand.conv.weight",
+      "bias": "enc2.2.expand.conv.bias"
+    },
+    {
+      "name": "enc2.2.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        120,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        120,
+        24,
+        40
+      ],
+      "inChannels": 120,
+      "outChannels": 120,
+      "kernelSize": [
+        5,
+        5
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        2,
+        2
+      ],
+      "dilation": 1,
+      "groups": 120,
+      "activation": "relu",
+      "weight": "enc2.2.dw.conv.weight",
+      "bias": "enc2.2.dw.conv.bias"
+    },
+    {
+      "name": "enc2.2.se.fc1",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        120,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        32,
+        1,
+        1
+      ],
+      "inChannels": 120,
+      "outChannels": 32,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc2.2.se.fc1.weight",
+      "bias": "enc2.2.se.fc1.bias"
+    },
+    {
+      "name": "enc2.2.se.fc2",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        32,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        120,
+        1,
+        1
+      ],
+      "inChannels": 32,
+      "outChannels": 120,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc2.2.se.fc2.weight",
+      "bias": "enc2.2.se.fc2.bias"
+    },
+    {
+      "name": "enc2.2.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        120,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "inChannels": 120,
+      "outChannels": 40,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc2.2.proj.conv.weight",
+      "bias": "enc2.2.proj.conv.bias"
+    },
+    {
+      "name": "enc3.0.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        240,
+        24,
+        40
+      ],
+      "inChannels": 40,
+      "outChannels": 240,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "hardswish",
+      "weight": "enc3.0.expand.conv.weight",
+      "bias": "enc3.0.expand.conv.bias"
+    },
+    {
+      "name": "enc3.0.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        240,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        240,
+        12,
+        20
+      ],
+      "inChannels": 240,
+      "outChannels": 240,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 240,
+      "activation": "hardswish",
+      "weight": "enc3.0.dw.conv.weight",
+      "bias": "enc3.0.dw.conv.bias"
+    },
+    {
+      "name": "enc3.0.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        240,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        80,
+        12,
+        20
+      ],
+      "inChannels": 240,
+      "outChannels": 80,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.0.proj.conv.weight",
+      "bias": "enc3.0.proj.conv.bias"
+    },
+    {
+      "name": "enc3.1.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        80,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        200,
+        12,
+        20
+      ],
+      "inChannels": 80,
+      "outChannels": 200,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "hardswish",
+      "weight": "enc3.1.expand.conv.weight",
+      "bias": "enc3.1.expand.conv.bias"
+    },
+    {
+      "name": "enc3.1.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        200,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        200,
+        12,
+        20
+      ],
+      "inChannels": 200,
+      "outChannels": 200,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 200,
+      "activation": "hardswish",
+      "weight": "enc3.1.dw.conv.weight",
+      "bias": "enc3.1.dw.conv.bias"
+    },
+    {
+      "name": "enc3.1.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        200,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        80,
+        12,
+        20
+      ],
+      "inChannels": 200,
+      "outChannels": 80,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.1.proj.conv.weight",
+      "bias": "enc3.1.proj.conv.bias"
+    },
+    {
+      "name": "enc3.2.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        80,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        184,
+        12,
+        20
+      ],
+      "inChannels": 80,
+      "outChannels": 184,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "hardswish",
+      "weight": "enc3.2.expand.conv.weight",
+      "bias": "enc3.2.expand.conv.bias"
+    },
+    {
+      "name": "enc3.2.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        184,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        184,
+        12,
+        20
+      ],
+      "inChannels": 184,
+      "outChannels": 184,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 184,
+      "activation": "hardswish",
+      "weight": "enc3.2.dw.conv.weight",
+      "bias": "enc3.2.dw.conv.bias"
+    },
+    {
+      "name": "enc3.2.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        184,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        80,
+        12,
+        20
+      ],
+      "inChannels": 184,
+      "outChannels": 80,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.2.proj.conv.weight",
+      "bias": "enc3.2.proj.conv.bias"
+    },
+    {
+      "name": "enc3.3.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        80,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        184,
+        12,
+        20
+      ],
+      "inChannels": 80,
+      "outChannels": 184,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "hardswish",
+      "weight": "enc3.3.expand.conv.weight",
+      "bias": "enc3.3.expand.conv.bias"
+    },
+    {
+      "name": "enc3.3.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        184,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        184,
+        12,
+        20
+      ],
+      "inChannels": 184,
+      "outChannels": 184,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 184,
+      "activation": "hardswish",
+      "weight": "enc3.3.dw.conv.weight",
+      "bias": "enc3.3.dw.conv.bias"
+    },
+    {
+      "name": "enc3.3.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        184,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        80,
+        12,
+        20
+      ],
+      "inChannels": 184,
+      "outChannels": 80,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.3.proj.conv.weight",
+      "bias": "enc3.3.proj.conv.bias"
+    },
+    {
+      "name": "enc3.4.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        80,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        480,
+        12,
+        20
+      ],
+      "inChannels": 80,
+      "outChannels": 480,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "hardswish",
+      "weight": "enc3.4.expand.conv.weight",
+      "bias": "enc3.4.expand.conv.bias"
+    },
+    {
+      "name": "enc3.4.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        480,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        480,
+        12,
+        20
+      ],
+      "inChannels": 480,
+      "outChannels": 480,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 480,
+      "activation": "hardswish",
+      "weight": "enc3.4.dw.conv.weight",
+      "bias": "enc3.4.dw.conv.bias"
+    },
+    {
+      "name": "enc3.4.se.fc1",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        480,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        120,
+        1,
+        1
+      ],
+      "inChannels": 480,
+      "outChannels": 120,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.4.se.fc1.weight",
+      "bias": "enc3.4.se.fc1.bias"
+    },
+    {
+      "name": "enc3.4.se.fc2",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        120,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        480,
+        1,
+        1
+      ],
+      "inChannels": 120,
+      "outChannels": 480,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.4.se.fc2.weight",
+      "bias": "enc3.4.se.fc2.bias"
+    },
+    {
+      "name": "enc3.4.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        480,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        112,
+        12,
+        20
+      ],
+      "inChannels": 480,
+      "outChannels": 112,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.4.proj.conv.weight",
+      "bias": "enc3.4.proj.conv.bias"
+    },
+    {
+      "name": "enc3.5.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        112,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        672,
+        12,
+        20
+      ],
+      "inChannels": 112,
+      "outChannels": 672,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "hardswish",
+      "weight": "enc3.5.expand.conv.weight",
+      "bias": "enc3.5.expand.conv.bias"
+    },
+    {
+      "name": "enc3.5.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        672,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        672,
+        12,
+        20
+      ],
+      "inChannels": 672,
+      "outChannels": 672,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 672,
+      "activation": "hardswish",
+      "weight": "enc3.5.dw.conv.weight",
+      "bias": "enc3.5.dw.conv.bias"
+    },
+    {
+      "name": "enc3.5.se.fc1",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        672,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        168,
+        1,
+        1
+      ],
+      "inChannels": 672,
+      "outChannels": 168,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.5.se.fc1.weight",
+      "bias": "enc3.5.se.fc1.bias"
+    },
+    {
+      "name": "enc3.5.se.fc2",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        168,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        672,
+        1,
+        1
+      ],
+      "inChannels": 168,
+      "outChannels": 672,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.5.se.fc2.weight",
+      "bias": "enc3.5.se.fc2.bias"
+    },
+    {
+      "name": "enc3.5.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        672,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        112,
+        12,
+        20
+      ],
+      "inChannels": 672,
+      "outChannels": 112,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.5.proj.conv.weight",
+      "bias": "enc3.5.proj.conv.bias"
+    },
+    {
+      "name": "enc3.6.expand.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        112,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        672,
+        12,
+        20
+      ],
+      "inChannels": 112,
+      "outChannels": 672,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "hardswish",
+      "weight": "enc3.6.expand.conv.weight",
+      "bias": "enc3.6.expand.conv.bias"
+    },
+    {
+      "name": "enc3.6.dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        672,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        672,
+        12,
+        20
+      ],
+      "inChannels": 672,
+      "outChannels": 672,
+      "kernelSize": [
+        5,
+        5
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        4,
+        4
+      ],
+      "dilation": 2,
+      "groups": 672,
+      "activation": "hardswish",
+      "weight": "enc3.6.dw.conv.weight",
+      "bias": "enc3.6.dw.conv.bias"
+    },
+    {
+      "name": "enc3.6.se.fc1",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        672,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        168,
+        1,
+        1
+      ],
+      "inChannels": 672,
+      "outChannels": 168,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.6.se.fc1.weight",
+      "bias": "enc3.6.se.fc1.bias"
+    },
+    {
+      "name": "enc3.6.se.fc2",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        168,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        672,
+        1,
+        1
+      ],
+      "inChannels": 168,
+      "outChannels": 672,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.6.se.fc2.weight",
+      "bias": "enc3.6.se.fc2.bias"
+    },
+    {
+      "name": "enc3.6.proj.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        672,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        160,
+        12,
+        20
+      ],
+      "inChannels": 672,
+      "outChannels": 160,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "enc3.6.proj.conv.weight",
+      "bias": "enc3.6.proj.conv.bias"
+    },
+    {
+      "name": "lraspp.local_pw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        160,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        64,
+        12,
+        20
+      ],
+      "inChannels": 160,
+      "outChannels": 64,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "lraspp.local_pw.conv.weight",
+      "bias": "lraspp.local_pw.conv.bias"
+    },
+    {
+      "name": "lraspp.ctx_dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        160,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        160,
+        12,
+        20
+      ],
+      "inChannels": 160,
+      "outChannels": 160,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        2,
+        2
+      ],
+      "dilation": 2,
+      "groups": 160,
+      "activation": "relu6",
+      "weight": "lraspp.ctx_dw.conv.weight",
+      "bias": "lraspp.ctx_dw.conv.bias"
+    },
+    {
+      "name": "lraspp.ctx_pw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        160,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        64,
+        12,
+        20
+      ],
+      "inChannels": 160,
+      "outChannels": 64,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "lraspp.ctx_pw.conv.weight",
+      "bias": "lraspp.ctx_pw.conv.bias"
+    },
+    {
+      "name": "lraspp.global_conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        160,
+        1,
+        1
+      ],
+      "outShape": [
+        1,
+        64,
+        1,
+        1
+      ],
+      "inChannels": 160,
+      "outChannels": 64,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "lraspp.global_conv.weight",
+      "bias": "lraspp.global_conv.bias"
+    },
+    {
+      "name": "gru1.gates_dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        128,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        128,
+        12,
+        20
+      ],
+      "inChannels": 128,
+      "outChannels": 128,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 128,
+      "activation": "none",
+      "weight": "gru1.gates_dw.conv.weight",
+      "bias": "gru1.gates_dw.conv.bias"
+    },
+    {
+      "name": "gru1.gates_pw",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        128,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        128,
+        12,
+        20
+      ],
+      "inChannels": 128,
+      "outChannels": 128,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "gru1.gates_pw.weight",
+      "bias": "gru1.gates_pw.bias"
+    },
+    {
+      "name": "gru1.cand_dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        128,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        128,
+        12,
+        20
+      ],
+      "inChannels": 128,
+      "outChannels": 128,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 128,
+      "activation": "none",
+      "weight": "gru1.cand_dw.conv.weight",
+      "bias": "gru1.cand_dw.conv.bias"
+    },
+    {
+      "name": "gru1.cand_pw",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        128,
+        12,
+        20
+      ],
+      "outShape": [
+        1,
+        64,
+        12,
+        20
+      ],
+      "inChannels": 128,
+      "outChannels": 64,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "gru1.cand_pw.weight",
+      "bias": "gru1.cand_pw.bias"
+    },
+    {
+      "name": "dec1.fuse_pw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        104,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "inChannels": 104,
+      "outChannels": 40,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "dec1.fuse_pw.conv.weight",
+      "bias": "dec1.fuse_pw.conv.bias"
+    },
+    {
+      "name": "dec1.refine.fused_conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "inChannels": 40,
+      "outChannels": 40,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "dec1.refine.fused_conv.weight",
+      "bias": "dec1.refine.fused_conv.bias"
+    },
+    {
+      "name": "gru2.gates_dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "inChannels": 40,
+      "outChannels": 40,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 40,
+      "activation": "none",
+      "weight": "gru2.gates_dw.conv.weight",
+      "bias": "gru2.gates_dw.conv.bias"
+    },
+    {
+      "name": "gru2.gates_pw",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "inChannels": 40,
+      "outChannels": 40,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "gru2.gates_pw.weight",
+      "bias": "gru2.gates_pw.bias"
+    },
+    {
+      "name": "gru2.cand_dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "inChannels": 40,
+      "outChannels": 40,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 40,
+      "activation": "none",
+      "weight": "gru2.cand_dw.conv.weight",
+      "bias": "gru2.cand_dw.conv.bias"
+    },
+    {
+      "name": "gru2.cand_pw",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        40,
+        24,
+        40
+      ],
+      "outShape": [
+        1,
+        20,
+        24,
+        40
+      ],
+      "inChannels": 40,
+      "outChannels": 20,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "gru2.cand_pw.weight",
+      "bias": "gru2.cand_pw.bias"
+    },
+    {
+      "name": "dec2.fuse_pw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        64,
+        48,
+        80
+      ],
+      "outShape": [
+        1,
+        24,
+        48,
+        80
+      ],
+      "inChannels": 64,
+      "outChannels": 24,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "dec2.fuse_pw.conv.weight",
+      "bias": "dec2.fuse_pw.conv.bias"
+    },
+    {
+      "name": "dec2.refine_dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        24,
+        48,
+        80
+      ],
+      "outShape": [
+        1,
+        24,
+        48,
+        80
+      ],
+      "inChannels": 24,
+      "outChannels": 24,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 24,
+      "activation": "relu6",
+      "weight": "dec2.refine_dw.conv.weight",
+      "bias": "dec2.refine_dw.conv.bias"
+    },
+    {
+      "name": "dec2.refine_pw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        24,
+        48,
+        80
+      ],
+      "outShape": [
+        1,
+        24,
+        48,
+        80
+      ],
+      "inChannels": 24,
+      "outChannels": 24,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "dec2.refine_pw.conv.weight",
+      "bias": "dec2.refine_pw.conv.bias"
+    },
+    {
+      "name": "dec3.fuse_pw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        43,
+        96,
+        160
+      ],
+      "outShape": [
+        1,
+        20,
+        96,
+        160
+      ],
+      "inChannels": 43,
+      "outChannels": 20,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "dec3.fuse_pw.conv.weight",
+      "bias": "dec3.fuse_pw.conv.bias"
+    },
+    {
+      "name": "dec3.refine_dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        20,
+        96,
+        160
+      ],
+      "outShape": [
+        1,
+        20,
+        96,
+        160
+      ],
+      "inChannels": 20,
+      "outChannels": 20,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 20,
+      "activation": "relu6",
+      "weight": "dec3.refine_dw.conv.weight",
+      "bias": "dec3.refine_dw.conv.bias"
+    },
+    {
+      "name": "dec3.refine_pw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        20,
+        96,
+        160
+      ],
+      "outShape": [
+        1,
+        20,
+        96,
+        160
+      ],
+      "inChannels": 20,
+      "outChannels": 20,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "dec3.refine_pw.conv.weight",
+      "bias": "dec3.refine_pw.conv.bias"
+    },
+    {
+      "name": "dec4.fuse_pw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        23,
+        192,
+        320
+      ],
+      "outShape": [
+        1,
+        16,
+        192,
+        320
+      ],
+      "inChannels": 23,
+      "outChannels": 16,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "dec4.fuse_pw.conv.weight",
+      "bias": "dec4.fuse_pw.conv.bias"
+    },
+    {
+      "name": "dec4.refine_dw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        16,
+        192,
+        320
+      ],
+      "outShape": [
+        1,
+        16,
+        192,
+        320
+      ],
+      "inChannels": 16,
+      "outChannels": 16,
+      "kernelSize": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "dilation": 1,
+      "groups": 16,
+      "activation": "relu6",
+      "weight": "dec4.refine_dw.conv.weight",
+      "bias": "dec4.refine_dw.conv.bias"
+    },
+    {
+      "name": "dec4.refine_pw.conv",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        16,
+        192,
+        320
+      ],
+      "outShape": [
+        1,
+        16,
+        192,
+        320
+      ],
+      "inChannels": 16,
+      "outChannels": 16,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "relu6",
+      "weight": "dec4.refine_pw.conv.weight",
+      "bias": "dec4.refine_pw.conv.bias"
+    },
+    {
+      "name": "head.proj",
+      "op": "conv2d",
+      "inShape": [
+        1,
+        16,
+        192,
+        320
+      ],
+      "outShape": [
+        1,
+        4,
+        192,
+        320
+      ],
+      "inChannels": 16,
+      "outChannels": 4,
+      "kernelSize": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "dilation": 1,
+      "groups": 1,
+      "activation": "none",
+      "weight": "head.proj.weight",
+      "bias": "head.proj.bias"
+    }
+  ]
+}

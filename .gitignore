@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.tgz
+.DS_Store
+
+# Python training
+training/.venv/
+training/__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
