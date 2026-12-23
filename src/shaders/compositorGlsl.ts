@@ -1,5 +1,6 @@
 export const FULLSCREEN_VERT_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec2 vUv;
 
@@ -17,6 +18,7 @@ void main() {
 
 export const INGEST_LINEAR_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 in vec2 vUv;
 out vec4 fragColor;
@@ -41,6 +43,7 @@ void main() {
 
 export const FGF_STATS_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 in vec2 vUv;
 layout(location = 0) out vec4 outStats0;
@@ -63,6 +66,7 @@ void main() {
 
 export const FGF_BOX4_H_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 layout(location = 0) out vec4 outDst0;
 layout(location = 1) out vec4 outDst1;
@@ -103,6 +107,7 @@ void main() {
 
 export const FGF_BOX4_V_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 layout(location = 0) out vec4 outDst0;
 layout(location = 1) out vec4 outDst1;
@@ -143,6 +148,7 @@ void main() {
 
 export const FGF_BOX_H_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -167,6 +173,7 @@ void main() {
 
 export const FGF_BOX_V_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -191,6 +198,7 @@ void main() {
 
 export const FGF_SOLVE_AB_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -245,6 +253,7 @@ void main() {
 
 export const FGF_APPLY_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 in vec2 vUv;
 out vec4 fragColor;
@@ -263,6 +272,7 @@ void main() {
 
 export const ISLAND_SEED_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -307,6 +317,7 @@ void main() {
 
 export const ISLAND_GROW_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -329,6 +340,7 @@ void main() {
 
 export const TEMPORAL_STABILIZE_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -377,6 +389,7 @@ void main() {
 
 export const BG_PREPASS_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 in vec2 vUv;
 out vec4 fragColor;
@@ -394,6 +407,7 @@ void main() {
 
 export const DUAL_KAWASE_DOWN_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 in vec2 vUv;
 out vec4 fragColor;
@@ -413,6 +427,7 @@ void main() {
 
 export const DUAL_KAWASE_UP_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 in vec2 vUv;
 out vec4 fragColor;
@@ -435,6 +450,7 @@ void main() {
 
 export const FINAL_COMPOSITE_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 in vec2 vUv;
 out vec4 fragColor;

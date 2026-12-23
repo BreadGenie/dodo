@@ -524,6 +524,8 @@ describe('shader source integrity', () => {
     ]
     for (const source of glslShaders) {
       expect(source.startsWith('#version 300 es')).toBe(true)
+      expect(source).toContain('precision highp float;')
+      expect(source).toContain('precision highp int;')
       expect(source).toContain('void main()')
       expect(hasBalancedBraces(source)).toBe(true)
     }

@@ -1,5 +1,6 @@
 export const INFER_FULLSCREEN_VERT_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec2 vUv;
 
@@ -17,6 +18,7 @@ void main() {
 
 export const INFER_INGEST_RGB_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -46,6 +48,7 @@ void main() {
 
 export const INFER_CONV2D_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -157,6 +160,7 @@ void main() {
 
 export const INFER_GAP_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -187,6 +191,7 @@ void main() {
 
 export const INFER_CHANNEL_GATE_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -216,6 +221,7 @@ void main() {
 
 export const INFER_MUL_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -230,6 +236,7 @@ void main() {
 
 export const INFER_GRU_PREP_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -294,6 +301,7 @@ void main() {
 
 export const INFER_GRU_COMBINE_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -356,6 +364,7 @@ void main() {
 
 export const INFER_UPSAMPLE_CONCAT_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
@@ -431,6 +440,7 @@ void main() {
 
 export const INFER_HEAD_OUT_GLSL = `#version 300 es
 precision highp float;
+precision highp int;
 
 out vec4 fragColor;
 
